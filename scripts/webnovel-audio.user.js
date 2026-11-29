@@ -1350,7 +1350,10 @@
 
     function onScroll() {
       try {
-        if (!following && !btn.hidden) updateButtonLabel();
+        if (!following && !btn.hidden) {
+          placeButton();
+          updateButtonLabel();
+        }
       } catch (err) {
         WN.error('follow', err);
       }
@@ -1383,7 +1386,22 @@
     function updateButton() {
       var show = shouldShowButton();
       btn.hidden = !show;
-      if (show) updateButtonLabel();
+      if (show) {
+        placeButton();
+        updateButtonLabel();
+      }
+    }
+
+    // Bảng audio của trang (#panel-tts) nổi ở đáy màn hình: khi bảng đang mở thì đặt nút ngay trên bảng.
+    function placeButton() {
+      var p = document.getElementById('panel-tts');
+      var bottom = '';
+      if (p && !p.classList.contains('tts-panel-hidden')) {
+        var r = p.getBoundingClientRect();
+        var vh = window.innerHeight || 0;
+        if (r.height > 0 && r.top < vh && r.top > vh / 3) bottom = Math.round(vh - r.top + 12) + 'px';
+      }
+      if (btn.style.bottom !== bottom) btn.style.bottom = bottom;
     }
 
     function updateButtonLabel() {

@@ -10,8 +10,8 @@
       "description": "Sửa trình phát audio của webnovel.vn: chuyển chương liền mạch, tô sáng đúng dòng, tự cuộn, chạm dòng để nghe, menu tốc độ, nhớ vị trí, điều khiển trên màn hình khoá.",
       "path": "scripts/webnovel-audio.user.js",
       "url": "https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-audio.user.js",
-      "sha256": "bd52c382d61a1150d4271a99f78b36eee17262ba28a838bd55fd6bce9c698c5e",
-      "size": 120968,
+      "sha256": "3764957b6069849b4a2ba27b2953a060558ee8b32c0908599788cf03db434a23",
+      "size": 121620,
       "minApp": 1,
       "settings": {
         "schema": 1,
