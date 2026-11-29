@@ -86,7 +86,9 @@ Không chạy khi tab ẩn hoặc tắt màn hình.
 | `WN.currentLine()` | `WN.lineAt(audio.currentTime)` |
 | `WN.lines()` | mảng phần tử dòng; map rỗng thì dựng trước (chưa có timeline, số dòng có thể đổi sau khi audio nạp) |
 | `WN.lineOf(node)` | chỉ số dòng chứa `node` (phần tử hoặc text node), -1 nếu không thuộc dòng nào |
-| `WN.scrollToLine(i, smooth)` | cuộn để dòng `i` nằm ở `WN.followPosition()` từ trên xuống |
+| `WN.scrollToLine(i, smooth)` | cuộn để dòng `i` nằm ở `WN.followPosition()` từ trên xuống (qua `WN.scrollTo`) |
+| `WN.scrollTo(y, smooth)` | **mọi lần script tự cuộn trang phải gọi hàm này** (không gọi `window.scrollTo` trực tiếp); kẹp `y` trong trang |
+| `WN.isAutoScrolling()` | đang có cuộn do script gây ra (150 ms sau `WN.scrollTo`, 1 giây nếu cuộn mượt). Sự kiện `scroll` lúc này không phải người dùng cuộn. |
 | `WN.followPosition()` | cài đặt `follow.position` / 100 (mặc định 0.33) |
 
 ## Audio

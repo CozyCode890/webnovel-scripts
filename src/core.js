@@ -28,6 +28,7 @@ var WN = (function () {
   var loadingSince = 0;
   var loadWait = null;
   var navigator_ = null;
+  var autoScrollUntil = 0;
   var stored = readStoredSettings();
 
   var schemaByKey = {};
@@ -568,13 +569,26 @@ var WN = (function () {
     return (typeof p === 'number' ? p : 33) / 100;
   };
 
+  // Mọi lần script tự cuộn trang đi qua đây, để module khác phân biệt với người dùng cuộn
+  // (sự kiện 'scroll' không cho biết ai cuộn).
+  WN.scrollTo = function (y, smooth) {
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    y = Math.max(0, Math.min(max, y));
+    autoScrollUntil = Date.now() + (smooth ? 1000 : 150);
+    window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  // Đang có cuộn do script gây ra (trong 150 ms sau WN.scrollTo, hoặc 1 giây nếu cuộn mượt).
+  WN.isAutoScrolling = function () {
+    return Date.now() < autoScrollUntil;
+  };
+
   // Cuộn để dòng i nằm ở vị trí followPosition() của màn hình.
   WN.scrollToLine = function (i, smooth) {
     var m = WN.map()[i];
     if (!m || !m.el) return false;
     var r = m.el.getBoundingClientRect();
-    var y = r.top + window.pageYOffset - window.innerHeight * WN.followPosition();
-    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+    WN.scrollTo(r.top + window.pageYOffset - window.innerHeight * WN.followPosition(), smooth);
     return true;
   };
 

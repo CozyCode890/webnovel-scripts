@@ -167,6 +167,6 @@ WN.define('autonext', function (WN) {
     audio.setAttribute('data-token', ch.token);
 
     var header = document.querySelector('.reader__header');
-    if (header) header.scrollIntoView({ block: 'start' });
+    if (header) WN.scrollTo(header.getBoundingClientRect().top + window.pageYOffset, false);
   }
 });
