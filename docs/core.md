@@ -50,7 +50,7 @@ sửa cả file này.
 
 | Sự kiện | `data` | Khi nào |
 |---|---|---|
-| `ready` | `{}` | mọi module đã chạy `init` |
+| `ready` | `{}` | chỉ ở trang chương: trình phát đã sẵn sàng và các module trang chương đã chạy `init` (không phát ở trang thường; module `anyPage` không nhận được sự kiện này) |
 | `line` | `{index, prev, count}` | dòng đang đọc đổi. `index = -1` khi audio chưa nạp. Báo theo `timeupdate`, `seeked`, `emptied`, `loadedmetadata` và mỗi khung hình khi trang hiện (khi tắt màn hình chỉ còn `timeupdate`, khoảng 4 lần/giây). |
 | `mapbuilt` | `{count}` | `buildTTSMap` vừa dựng lại map dòng (audio nạp xong, đổi cỡ chữ, `WN.lines()`). |
 | `chapterchange` | kết quả `WN.chapter()` | module autonext vừa thay nội dung sang chương khác (URL đã đổi, audio chưa nạp). |

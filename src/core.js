@@ -5,8 +5,9 @@
  *   (function () { 'use strict'; var WN_META = {...}; var WN_SETTINGS = {...};
  *     <core.js> <các module> WN.start(); })();
  *
- * Mỗi module gọi WN.define(tên, init): init(WN) chạy một lần khi trang chương đã có trình phát,
- * theo thứ tự trong src/meta.json, và chỉ khi cài đặt "<tên>.enabled" bật (xem settings/*.json).
+ * Mỗi module gọi WN.define(tên, init): init(WN) chạy một lần khi trang chương đã có trình phát
+ * (module khai { anyPage: true } thì chạy ngay ở mọi trang), theo thứ tự trong src/meta.json, và chỉ
+ * khi cài đặt "<tên>.enabled" bật (xem settings/*.json).
  * Interface của WN mô tả ở docs/core.md.
  *
  * Trang (tts.js) khai báo hàm và biến bằng `function x` / `var x` ở phạm vi toàn cục, nên chúng là
@@ -69,6 +70,8 @@ var WN = (function () {
       console.warn('[' + TAG + '] đã có một bản script khác đang chạy (tắt bản cũ "Webnovel Audio Fix"), bỏ qua');
       return;
     }
+    // @match khớp cả tài liệu không phải HTML (sitemap.xml, RSS...): bỏ qua.
+    if (document.contentType && !/html/i.test(document.contentType)) return;
     window.__wnfix = window.__wnaudio = WN;
     WN.app = window.WNApp || null;
     runModules(true);

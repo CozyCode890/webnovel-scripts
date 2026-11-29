@@ -29,8 +29,9 @@
    *   (function () { 'use strict'; var WN_META = {...}; var WN_SETTINGS = {...};
    *     <core.js> <các module> WN.start(); })();
    *
-   * Mỗi module gọi WN.define(tên, init): init(WN) chạy một lần khi trang chương đã có trình phát,
-   * theo thứ tự trong src/meta.json, và chỉ khi cài đặt "<tên>.enabled" bật (xem settings/*.json).
+   * Mỗi module gọi WN.define(tên, init): init(WN) chạy một lần khi trang chương đã có trình phát
+   * (module khai { anyPage: true } thì chạy ngay ở mọi trang), theo thứ tự trong src/meta.json, và chỉ
+   * khi cài đặt "<tên>.enabled" bật (xem settings/*.json).
    * Interface của WN mô tả ở docs/core.md.
    *
    * Trang (tts.js) khai báo hàm và biến bằng `function x` / `var x` ở phạm vi toàn cục, nên chúng là
@@ -93,6 +94,8 @@
         console.warn('[' + TAG + '] đã có một bản script khác đang chạy (tắt bản cũ "Webnovel Audio Fix"), bỏ qua');
         return;
       }
+      // @match khớp cả tài liệu không phải HTML (sitemap.xml, RSS...): bỏ qua.
+      if (document.contentType && !/html/i.test(document.contentType)) return;
       window.__wnfix = window.__wnaudio = WN;
       WN.app = window.WNApp || null;
       runModules(true);
@@ -3580,11 +3583,12 @@
    *
    * mbapp.js của trang tạo bảng này trên điện thoại (mỗi phiên một lần), nổi ở đáy màn hình với z-index
    * tối đa nên che bảng nghe audio. CSS của trang ép `#wnAppFloatBanner { display: block !important }` và
-   * thẻ <style> đó có thể nằm sau thẻ của script, nên ở đây dùng bộ chọn cụ thể hơn để luôn thắng.
+   * thẻ <style> đó có thể nằm sau thẻ của script, nên ở đây dùng bộ chọn hai lần id (độ ưu tiên cao hơn
+   * mọi bộ chọn một id của trang, không phụ thuộc loại thẻ) để luôn thắng.
    * Chạy ở mọi trang webnovel.vn (anyPage).
    */
   WN.define('hideAppBanner', function (WN) {
-    WN.css('hideAppBanner', 'html body a#wnAppFloatBanner{display:none!important}');
+    WN.css('hideAppBanner', '#wnAppFloatBanner#wnAppFloatBanner{display:none!important}');
     return {};
   }, { anyPage: true });
 
