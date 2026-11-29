@@ -325,7 +325,7 @@ def build_report(url: str, file_changes: list[dict], sig_changes: list[dict]) ->
 def write_state(path: Path, state: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(text.encode("utf-8"))  # LF cả trên Windows
 
 
 def write_github_output(changed: bool, title: str) -> None:
