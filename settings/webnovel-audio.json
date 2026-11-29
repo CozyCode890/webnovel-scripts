@@ -104,6 +104,13 @@
       "default": true,
       "label": "Điều khiển trên màn hình khoá (trong trình duyệt)",
       "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."
+    },
+    {
+      "key": "hideAppBanner.enabled",
+      "type": "bool",
+      "default": true,
+      "label": "Ẩn quảng cáo \"Tải ngay ứng dụng\"",
+      "help": "Ẩn bảng quảng cáo app của trang nổi ở đáy màn hình trên điện thoại (che bảng nghe)."
     }
   ]
 }

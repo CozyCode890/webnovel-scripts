@@ -12,6 +12,7 @@ Userscript giúp sửa trình phát audio của trang webnovel.vn để nghe tru
 - **Menu tốc độ kiểu YouTube**: Số to, nút −/+, thanh kéo 0.5x–2.5x và nút chọn nhanh. Dùng chung một tốc độ cho mọi truyện.
 - **Nhớ vị trí đang nghe**: Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp.
 - **Điều khiển trên màn hình khoá (trong trình duyệt)**: Hiện tên chương, tên truyện, "Dòng x/y" và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này.
+- **Ẩn quảng cáo "Tải ngay ứng dụng"**: Ẩn bảng quảng cáo app của trang nổi ở đáy màn hình trên điện thoại (che bảng nghe).
 
 > Lưu ý: Bạn cần có tài khoản hội viên của webnovel.vn để nghe audio. Script không lách giới hạn hội viên và không tự mua chương VIP.
 

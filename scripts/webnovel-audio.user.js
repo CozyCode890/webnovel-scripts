@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Nghe Truyện: audio webnovel.vn
 // @namespace   io.github.cozycode890.nghetruyen
-// @version     0.2.0
+// @version     0.2.1
 // @description Sửa trình phát audio của webnovel.vn: chuyển chương liền mạch, tô sáng đúng dòng, tự cuộn, chạm dòng để nghe, menu tốc độ, nhớ vị trí, điều khiển trên màn hình khoá.
 // @homepageURL https://github.com/CozyCode890/webnovel-scripts
 // @supportURL  https://github.com/CozyCode890/webnovel-scripts/issues
@@ -18,8 +18,8 @@
 (function () {
   'use strict';
 
-  var WN_META = {"id": "webnovel-audio", "version": "0.2.0", "minApp": 1};
-  var WN_SETTINGS = {"schema": 1, "id": "webnovel-audio", "items": [{"key": "autonext.enabled", "type": "bool", "default": true, "label": "Chuyển chương liền mạch", "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."}, {"key": "highlight.enabled", "type": "bool", "default": true, "label": "Tô sáng đúng dòng đang đọc", "help": "Sửa lỗi tô sáng chạy trước giọng đọc một dòng."}, {"key": "recover.enabled", "type": "bool", "default": true, "label": "Tự nạp lại khi audio bị đứng", "help": "Audio đang phát mà không chạy tiếp thì nạp lại đúng chỗ đó, lấy token mới nếu cần."}, {"key": "recover.stallSeconds", "type": "int", "default": 10, "min": 5, "max": 60, "unit": "giây", "label": "Coi là bị đứng sau", "parent": "recover.enabled"}, {"key": "recover.rewind", "type": "bool", "default": true, "label": "Nghe lại từ đầu câu sau khi dừng", "help": "Bấm phát lại sau khi bị ngắt hoặc dừng lâu thì đọc lại từ đầu dòng đang đọc."}, {"key": "recover.rewindAfterSeconds", "type": "int", "default": 5, "min": 1, "max": 600, "unit": "giây", "label": "Dừng lâu hơn", "parent": "recover.rewind"}, {"key": "tapToListen.enabled", "type": "bool", "default": true, "label": "Chạm giữ dòng để nghe từ dòng đó", "help": "Chạm giữ ngắn vào một dòng thì audio nhảy tới đầu dòng đó."}, {"key": "tapToListen.holdMs", "type": "int", "default": 100, "min": 50, "max": 600, "unit": "ms", "label": "Thời gian chạm giữ", "parent": "tapToListen.enabled"}, {"key": "follow.enabled", "type": "bool", "default": true, "label": "Tự cuộn theo dòng đang đọc", "help": "Tự cuộn tay thì ngừng tự cuộn và hiện nút \"Về dòng đang đọc\"."}, {"key": "follow.position", "type": "int", "default": 33, "min": 10, "max": 60, "unit": "%", "label": "Vị trí dòng đang đọc (tính từ trên xuống)", "parent": "follow.enabled"}, {"key": "speed.enabled", "type": "bool", "default": true, "label": "Menu tốc độ kiểu YouTube", "help": "Số to, nút −/+, thanh kéo 0.5x–2.5x, nút chọn nhanh. Một tốc độ cho mọi truyện."}, {"key": "resume.enabled", "type": "bool", "default": true, "label": "Nhớ vị trí đang nghe", "help": "Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp."}, {"key": "mediasession.enabled", "type": "bool", "default": true, "label": "Điều khiển trên màn hình khoá (trong trình duyệt)", "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."}]};
+  var WN_META = {"id": "webnovel-audio", "version": "0.2.1", "minApp": 1};
+  var WN_SETTINGS = {"schema": 1, "id": "webnovel-audio", "items": [{"key": "autonext.enabled", "type": "bool", "default": true, "label": "Chuyển chương liền mạch", "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."}, {"key": "highlight.enabled", "type": "bool", "default": true, "label": "Tô sáng đúng dòng đang đọc", "help": "Sửa lỗi tô sáng chạy trước giọng đọc một dòng."}, {"key": "recover.enabled", "type": "bool", "default": true, "label": "Tự nạp lại khi audio bị đứng", "help": "Audio đang phát mà không chạy tiếp thì nạp lại đúng chỗ đó, lấy token mới nếu cần."}, {"key": "recover.stallSeconds", "type": "int", "default": 10, "min": 5, "max": 60, "unit": "giây", "label": "Coi là bị đứng sau", "parent": "recover.enabled"}, {"key": "recover.rewind", "type": "bool", "default": true, "label": "Nghe lại từ đầu câu sau khi dừng", "help": "Bấm phát lại sau khi bị ngắt hoặc dừng lâu thì đọc lại từ đầu dòng đang đọc."}, {"key": "recover.rewindAfterSeconds", "type": "int", "default": 5, "min": 1, "max": 600, "unit": "giây", "label": "Dừng lâu hơn", "parent": "recover.rewind"}, {"key": "tapToListen.enabled", "type": "bool", "default": true, "label": "Chạm giữ dòng để nghe từ dòng đó", "help": "Chạm giữ ngắn vào một dòng thì audio nhảy tới đầu dòng đó."}, {"key": "tapToListen.holdMs", "type": "int", "default": 100, "min": 50, "max": 600, "unit": "ms", "label": "Thời gian chạm giữ", "parent": "tapToListen.enabled"}, {"key": "follow.enabled", "type": "bool", "default": true, "label": "Tự cuộn theo dòng đang đọc", "help": "Tự cuộn tay thì ngừng tự cuộn và hiện nút \"Về dòng đang đọc\"."}, {"key": "follow.position", "type": "int", "default": 33, "min": 10, "max": 60, "unit": "%", "label": "Vị trí dòng đang đọc (tính từ trên xuống)", "parent": "follow.enabled"}, {"key": "speed.enabled", "type": "bool", "default": true, "label": "Menu tốc độ kiểu YouTube", "help": "Số to, nút −/+, thanh kéo 0.5x–2.5x, nút chọn nhanh. Một tốc độ cho mọi truyện."}, {"key": "resume.enabled", "type": "bool", "default": true, "label": "Nhớ vị trí đang nghe", "help": "Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp."}, {"key": "mediasession.enabled", "type": "bool", "default": true, "label": "Điều khiển trên màn hình khoá (trong trình duyệt)", "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."}, {"key": "hideAppBanner.enabled", "type": "bool", "default": true, "label": "Ẩn quảng cáo \"Tải ngay ứng dụng\"", "help": "Ẩn bảng quảng cáo app của trang nổi ở đáy màn hình trên điện thoại (che bảng nghe)."}]};
 
   /* ---------- src/core.js ---------- */
   /*
@@ -76,8 +76,14 @@
     // init(WN) trả về API của module (tuỳ chọn), lưu ở WN.modules[name].
     // opts.gate: các khoá cài đặt kiểu bool; module chạy khi ít nhất một khoá bật.
     // Mặc định là [name + '.enabled'].
+    // opts.anyPage: chạy ngay ở mọi trang webnovel.vn (không cần trang chương hay trình phát audio).
     WN.define = function (name, init, opts) {
-      defs.push({ name: name, init: init, gate: (opts && opts.gate) || [name + '.enabled'] });
+      defs.push({
+        name: name,
+        init: init,
+        gate: (opts && opts.gate) || [name + '.enabled'],
+        anyPage: !!(opts && opts.anyPage)
+      });
     };
 
     WN.start = function () {
@@ -87,9 +93,10 @@
         console.warn('[' + TAG + '] đã có một bản script khác đang chạy (tắt bản cũ "Webnovel Audio Fix"), bỏ qua');
         return;
       }
-      if (!document.getElementById('chapter-c')) return; // chỉ chạy ở trang chương
       window.__wnfix = window.__wnaudio = WN;
       WN.app = window.WNApp || null;
+      runModules(true);
+      if (!document.getElementById('chapter-c')) return; // phần còn lại chỉ chạy ở trang chương
       waitFor(function () {
         return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
       }, 5000, function (ok) {
@@ -110,7 +117,24 @@
         loadingSince = 0;
         if (loadCancel) loadCancel(new Error('chapterchange'));
       });
+      runModules(false);
+      wrapBuildMap();
+      ['timeupdate', 'seeked', 'emptied', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
+        audio.addEventListener(ev, function () {
+          if (ev === 'loadedmetadata') loadingSince = 0;
+          checkLine();
+        });
+      });
+      requestAnimationFrame(tick);
+      WN.log('core', 'v' + WN.version + ' đã cài' + (WN.app ? ' (trong app)' : ''));
+      WN.emit('ready', {});
+    }
+
+    // Chạy init của các module anyPage (anyPage = true) hoặc module trang chương (false), theo thứ tự
+    // trong src/meta.json, mỗi module trong try/catch riêng.
+    function runModules(anyPage) {
       defs.forEach(function (d) {
+        if (d.anyPage !== anyPage) return;
         var on = d.gate.some(function (k) { return WN.setting(k) !== false; });
         if (!on) {
           WN.log('core', 'tắt: ' + d.name);
@@ -123,16 +147,6 @@
           WN.error(d.name, e);
         }
       });
-      wrapBuildMap();
-      ['timeupdate', 'seeked', 'emptied', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
-        audio.addEventListener(ev, function () {
-          if (ev === 'loadedmetadata') loadingSince = 0;
-          checkLine();
-        });
-      });
-      requestAnimationFrame(tick);
-      WN.log('core', 'v' + WN.version + ' đã cài' + (WN.app ? ' (trong app)' : ''));
-      WN.emit('ready', {});
     }
 
     // Ghi lại lúc trang bắt đầu và xong nạp stream, để không gọi loadAudio chồng lên nhau.
@@ -3559,6 +3573,20 @@
       }
     }
   });
+
+  /* ---------- src/hide-app-banner.js ---------- */
+  /*
+   * hide-app-banner.js: ẩn bảng quảng cáo "Tải ngay ứng dụng / Đọc truyện online" (#wnAppFloatBanner).
+   *
+   * mbapp.js của trang tạo bảng này trên điện thoại (mỗi phiên một lần), nổi ở đáy màn hình với z-index
+   * tối đa nên che bảng nghe audio. CSS của trang ép `#wnAppFloatBanner { display: block !important }` và
+   * thẻ <style> đó có thể nằm sau thẻ của script, nên ở đây dùng bộ chọn cụ thể hơn để luôn thắng.
+   * Chạy ở mọi trang webnovel.vn (anyPage).
+   */
+  WN.define('hideAppBanner', function (WN) {
+    WN.css('hideAppBanner', 'html body a#wnAppFloatBanner{display:none!important}');
+    return {};
+  }, { anyPage: true });
 
   WN.start();
 })();

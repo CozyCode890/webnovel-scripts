@@ -52,8 +52,14 @@ var WN = (function () {
   // init(WN) trả về API của module (tuỳ chọn), lưu ở WN.modules[name].
   // opts.gate: các khoá cài đặt kiểu bool; module chạy khi ít nhất một khoá bật.
   // Mặc định là [name + '.enabled'].
+  // opts.anyPage: chạy ngay ở mọi trang webnovel.vn (không cần trang chương hay trình phát audio).
   WN.define = function (name, init, opts) {
-    defs.push({ name: name, init: init, gate: (opts && opts.gate) || [name + '.enabled'] });
+    defs.push({
+      name: name,
+      init: init,
+      gate: (opts && opts.gate) || [name + '.enabled'],
+      anyPage: !!(opts && opts.anyPage)
+    });
   };
 
   WN.start = function () {
@@ -63,9 +69,10 @@ var WN = (function () {
       console.warn('[' + TAG + '] đã có một bản script khác đang chạy (tắt bản cũ "Webnovel Audio Fix"), bỏ qua');
       return;
     }
-    if (!document.getElementById('chapter-c')) return; // chỉ chạy ở trang chương
     window.__wnfix = window.__wnaudio = WN;
     WN.app = window.WNApp || null;
+    runModules(true);
+    if (!document.getElementById('chapter-c')) return; // phần còn lại chỉ chạy ở trang chương
     waitFor(function () {
       return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
     }, 5000, function (ok) {
@@ -86,7 +93,24 @@ var WN = (function () {
       loadingSince = 0;
       if (loadCancel) loadCancel(new Error('chapterchange'));
     });
+    runModules(false);
+    wrapBuildMap();
+    ['timeupdate', 'seeked', 'emptied', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
+      audio.addEventListener(ev, function () {
+        if (ev === 'loadedmetadata') loadingSince = 0;
+        checkLine();
+      });
+    });
+    requestAnimationFrame(tick);
+    WN.log('core', 'v' + WN.version + ' đã cài' + (WN.app ? ' (trong app)' : ''));
+    WN.emit('ready', {});
+  }
+
+  // Chạy init của các module anyPage (anyPage = true) hoặc module trang chương (false), theo thứ tự
+  // trong src/meta.json, mỗi module trong try/catch riêng.
+  function runModules(anyPage) {
     defs.forEach(function (d) {
+      if (d.anyPage !== anyPage) return;
       var on = d.gate.some(function (k) { return WN.setting(k) !== false; });
       if (!on) {
         WN.log('core', 'tắt: ' + d.name);
@@ -99,16 +123,6 @@ var WN = (function () {
         WN.error(d.name, e);
       }
     });
-    wrapBuildMap();
-    ['timeupdate', 'seeked', 'emptied', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
-      audio.addEventListener(ev, function () {
-        if (ev === 'loadedmetadata') loadingSince = 0;
-        checkLine();
-      });
-    });
-    requestAnimationFrame(tick);
-    WN.log('core', 'v' + WN.version + ' đã cài' + (WN.app ? ' (trong app)' : ''));
-    WN.emit('ready', {});
   }
 
   // Ghi lại lúc trang bắt đầu và xong nạp stream, để không gọi loadAudio chồng lên nhau.

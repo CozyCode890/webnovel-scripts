@@ -23,7 +23,8 @@ sửa cả file này.
   hàm `init`, không tạo biến toàn cục.
 - Cú pháp: như `src/core.js` (`var`, `function`, không dùng arrow function, `let`/`const`, template string,
   class, async/await). Chạy trên Firefox Android, Chrome và Android WebView mới.
-- `WN.start()` chỉ chạy ở trang chương (có `#chapter-c`), chờ trang có `#audio1`, `loadAudio`, `buildTTSMap`,
+- `WN.start()` chạy ngay các module `anyPage` ở mọi trang. Các module còn lại chỉ chạy ở trang chương (có
+  `#chapter-c`): lõi chờ trang có `#audio1`, `loadAudio`, `buildTTSMap`,
   jQuery (tối đa 5 giây), rồi gọi `init` của từng module theo thứ tự, mỗi module trong `try/catch` riêng
   (một module lỗi không làm hỏng module khác; lỗi ghi vào `WN.errors`).
 - Sau khi các module chạy xong, lõi bọc `window.loadAudio` và `window.buildTTSMap` (đang dùng) để phát sự kiện.
@@ -33,7 +34,7 @@ sửa cả file này.
 
 | Hàm | Ý nghĩa |
 |---|---|
-| `WN.define(name, init, opts?)` | Khai báo module. `init(WN)` chạy một lần, trả về API (tuỳ chọn). `opts.gate`: danh sách khoá cài đặt kiểu bool, module chạy khi ít nhất một khoá bật; mặc định `[name + '.enabled']`. |
+| `WN.define(name, init, opts?)` | Khai báo module. `init(WN)` chạy một lần, trả về API (tuỳ chọn). `opts.gate`: danh sách khoá cài đặt kiểu bool, module chạy khi ít nhất một khoá bật; mặc định `[name + '.enabled']`. `opts.anyPage`: chạy ngay khi `WN.start()` ở mọi trang webnovel.vn (trước khi kiểm trang chương), không được dùng audio hay map dòng. |
 
 ## Cài đặt
 
