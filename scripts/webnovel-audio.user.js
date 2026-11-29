@@ -1144,7 +1144,7 @@
         'bottom:96px;' +
         'bottom:calc(96px + env(safe-area-inset-bottom));' +
         'transform:translateX(-50%);' +
-        'z-index:2147483000;' +
+        'z-index:2147483647;' +
         'display:inline-flex;' +
         'align-items:center;' +
         'justify-content:center;' +
@@ -2082,6 +2082,9 @@
 
     function open() {
       ensurePanel();
+      // Quảng cáo nổi của trang (#wnAppFloatBanner) cũng dùng z-index tối đa: gắn bảng vào cuối body
+      // để nằm trên nó.
+      if (overlayEl.nextSibling || overlayEl.parentNode !== document.body) document.body.appendChild(overlayEl);
       isOpen = true;
       updatePanel();
       overlayEl.classList.add('wnfix-speed-open');
@@ -2172,7 +2175,7 @@
         '}' +
         '.wnfix-speed-btn:active{background:#333333}' +
         '.wnfix-speed-overlay{' +
-          'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483100;' +
+          'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;' +
           'display:none;align-items:flex-end;justify-content:center;' +
           'background:rgba(0,0,0,0.45);overscroll-behavior:contain;touch-action:none' +
         '}' +

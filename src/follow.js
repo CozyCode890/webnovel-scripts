@@ -47,7 +47,7 @@ WN.define('follow', function (WN) {
       'bottom:96px;' +
       'bottom:calc(96px + env(safe-area-inset-bottom));' +
       'transform:translateX(-50%);' +
-      'z-index:2147483000;' +
+      'z-index:2147483647;' +
       'display:inline-flex;' +
       'align-items:center;' +
       'justify-content:center;' +
