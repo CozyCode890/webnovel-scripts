@@ -27,6 +27,9 @@ var WN = (function () {
   var lastLine = -2;
   var loadingSince = 0;
   var loadWait = null;
+  var loadCancel = null;
+  var seekGen = 0;
+  var chapterGen = 0;
   var navigator_ = null;
   var autoScrollUntil = 0;
   var stored = readStoredSettings();
@@ -76,6 +79,13 @@ var WN = (function () {
     installed = true;
     var audio = WN.audio();
     wrapLoadAudio();
+    // Đăng ký trước mọi module: sang chương khác thì bỏ lượt chờ nạp của chương cũ, để lần
+    // ensureLoaded() sau gọi loadAudio với token mới thay vì đợi stream cũ.
+    WN.on('chapterchange', function () {
+      chapterGen++;
+      loadingSince = 0;
+      if (loadCancel) loadCancel(new Error('chapterchange'));
+    });
     defs.forEach(function (d) {
       var on = d.gate.some(function (k) { return WN.setting(k) !== false; });
       if (!on) {
@@ -147,7 +157,9 @@ var WN = (function () {
       try {
         l[i](data || {});
       } catch (e) {
-        WN.error('event:' + name, e);
+        // listener của 'error' ném lỗi thì chỉ ghi log, không gọi WN.error (tránh đệ quy vô hạn)
+        if (name === 'error') record('error', 'event:error', [e]);
+        else WN.error('event:' + name, e);
       }
     }
   };
@@ -335,16 +347,33 @@ var WN = (function () {
       WN.notify(dir === 'next' ? 'Đã hết chương.' : 'Không có chương trước.');
       return false;
     }
-    location.href = url;
+    if (!WN.autonextOn()) {
+      location.href = url;
+      return true;
+    }
+    // "Auto play & next" bật: trang chương VIP chưa mở khoá vừa tải sẽ tự bật mở khoá (tự mua),
+    // nên chỉ chuyển khi chương đó đã nghe được.
+    WN.fetchChapter(url).then(function (ch) {
+      if (ch.token) location.href = url;
+      else WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
+    }, function (e) {
+      WN.warn('core', 'tải chương lỗi', e);
+    });
     return true;
   };
 
   // Tải trang chương (có cookie), trả {url, doc, title, token, hasContent, vars}.
   // token = null khi chương chưa nghe được (chưa mở khoá, chưa đăng nhập...).
-  WN.fetchChapter = function (url) {
-    return fetch(url, { credentials: 'include' }).then(function (res) {
+  // Quá timeoutMs (mặc định 20 giây, mạng di động có thể treo) thì huỷ và báo lỗi.
+  WN.fetchChapter = function (url, timeoutMs) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || LOAD_TIMEOUT) : 0;
+    var opts = { credentials: 'include' };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text().then(function (html) {
+        clearTimeout(timer);
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var a = doc.getElementById('audio1');
         var token = a && a.getAttribute('data-token');
@@ -357,6 +386,9 @@ var WN = (function () {
           vars: WN.readPageVars(doc)
         };
       });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      throw e;
     });
   };
 
@@ -463,7 +495,10 @@ var WN = (function () {
     if (!WN.hasToken()) return Promise.reject(new Error('notoken'));
     loadWait = new Promise(function (resolve, reject) {
       var done = false;
-      var timer = setTimeout(function () { finish(new Error('timeout')); }, timeoutMs || LOAD_TIMEOUT);
+      var timer = setTimeout(function () {
+        loadingSince = 0; // lượt nạp treo: lần sau gọi loadAudio lại
+        finish(new Error('timeout'));
+      }, timeoutMs || LOAD_TIMEOUT);
       function check() {
         // để handler loadedmetadata của trang (dựng map) chạy trước
         if (WN.isLoaded()) setTimeout(function () { finish(null); }, 0);
@@ -475,9 +510,11 @@ var WN = (function () {
         a.removeEventListener('loadedmetadata', check);
         a.removeEventListener('durationchange', check);
         loadWait = null;
+        loadCancel = null;
         if (err) reject(err);
         else resolve();
       }
+      loadCancel = finish;
       a.addEventListener('loadedmetadata', check);
       a.addEventListener('durationchange', check);
       if (!WN.isLoading()) window.loadAudio(check);
@@ -538,19 +575,24 @@ var WN = (function () {
     var index = typeof target === 'number' ? target : WN.lineOf(target);
     var m = WN.map()[index];
     var anchor = firstText(m && m.el) || (target && target.nodeType ? target : null);
+    var gen = ++seekGen;
+    var chapter = chapterGen;
+    // Báo ngay (trước khi nạp) để resume huỷ khôi phục, follow theo dõi lại...
+    if (opts.user) WN.emit('userseek', { index: index });
     return WN.ensureLoaded().then(function () {
+      // Có lần tua mới hơn, hoặc đã sang chương khác trong lúc nạp: bỏ lần này.
+      if (gen !== seekGen || chapter !== chapterGen) return false;
       var map = WN.map();
       var i = anchor && anchor.isConnected ? WN.lineOf(anchor) : -1;
       if (i < 0) i = index;
       if (!(i >= 0 && i < map.length)) return false;
-      WN.audio().currentTime = map[i].start + 0.01;
-      if (opts.user) WN.emit('userseek', { index: i });
+      WN.seek(map[i].start + 0.01);
       checkLine();
       if (opts.play && WN.audio().paused) return WN.play();
       return true;
     }, function (err) {
       if (err && err.message === 'notoken') WN.notify('Chương này chưa nghe được (cần đăng nhập hội viên hoặc chương chưa mở khoá).');
-      else WN.warn('core', 'tua tới dòng lỗi', err);
+      else if (!(err && err.message === 'chapterchange')) WN.warn('core', 'tua tới dòng lỗi', err);
       return false;
     });
   };

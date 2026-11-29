@@ -44,11 +44,11 @@ WN.define('highlight', function (WN) {
     window.currentActiveIndex = -1;
 
     var lines, how;
-    if (document.querySelector('.unlock__switch--wrapper')) {
-      // Chương VIP: nội dung là các span[data-banquyen] sắp lại bằng CSS order; giữ cách lấy dòng
-      // của trang, chỉ tính lại thời gian.
-      origBuild();
-      lines = WN.map().map(function (m) { return m.el; });
+    if (content.querySelector('p > span[data-banquyen]')) {
+      // Chương VIP: nội dung là các span[data-banquyen] sắp lại bằng CSS order. Xét chính nội dung
+      // chương đang hiện, không xét .unlock__switch--wrapper như trang (phần tử đó nằm ngoài
+      // #chapter-c, không đổi khi chuyển chương liền mạch).
+      lines = buildVipLines(content);
       how = 'vip';
     } else {
       var r = buildNormalLines(content, tl.length);
@@ -93,6 +93,35 @@ WN.define('highlight', function (WN) {
     content.dataset.wnfixHow = how;
     content.dataset.wnfixFor = String(expected || 0);
     return { lines: lines, how: how };
+  }
+
+  // Dòng của chương VIP, theo đúng cách của trang (tts.js buildTTSMap): mỗi span[data-banquyen] con
+  // trực tiếp của một <p> là một dòng; <p> dạng flex cột (từ 2 span) thì sắp theo CSS order (trang đọc
+  // order từ thẻ <style>, ở đây đọc order đã tính của từng span, cùng kết quả).
+  function buildVipLines(content) {
+    unwrapOwnLines(content);
+    var lines = [];
+    slice(content.querySelectorAll('p')).forEach(function (p) {
+      var spans = slice(p.children).filter(function (c) {
+        return c.tagName === 'SPAN' && c.hasAttribute('data-banquyen');
+      });
+      if (!spans.length) return;
+      var st = window.getComputedStyle(p);
+      if (st.display === 'flex' && st.flexDirection === 'column' && spans.length >= 2) {
+        var keyed = spans.map(function (s, i) {
+          return { el: s, order: parseInt(window.getComputedStyle(s).order, 10) || 0, i: i };
+        });
+        keyed.sort(function (a, b) { return a.order - b.order || a.i - b.i; });
+        spans = keyed.map(function (k) { return k.el; });
+      }
+      spans.forEach(function (s) {
+        if (!s.textContent.trim()) return;
+        s.classList.add('tts-line');
+        s.setAttribute('data-i', String(lines.length));
+        lines.push(s);
+      });
+    });
+    return lines;
   }
 
   // Gỡ các dòng script đã dựng (để chia lại khi có timeline).

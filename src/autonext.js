@@ -58,30 +58,43 @@ WN.define('autonext', function (WN) {
       return false;
     }
     if (busy) return true;
-    if (!window.loaded) {
-      location.href = url;
-      return true;
-    }
     var autoplay = typeof opts.autoplay === 'boolean' ? opts.autoplay : !audio.paused || audio.ended;
     goTo(url, { autoplay: autoplay, auto: false });
     return true;
   }
 
-  // Nút Trước/Tiếp trên bảng audio: chuyển liền mạch khi audio đã nạp.
+  // Nút Trước/Tiếp trên bảng audio: luôn chuyển liền mạch (kiểm token trước khi đổi chương).
   function onPanelNavClick(e) {
     var t = e.target;
     var btn = t && t.closest && t.closest('.reader-float-panel__btn[aria-label="Tiếp"], .reader-float-panel__btn[aria-label="Trước"]');
-    if (!btn || !window.loaded || busy) return;
+    if (!btn) return;
     var dir = btn.getAttribute('aria-label') === 'Tiếp' ? 'next' : 'prev';
     if (!WN.navUrl(dir)) return; // để trang tự báo hết chương
+    // Nuốt cả cú bấm lúc đang chuyển: để lọt xuống handler của trang là trang tải lại toàn bộ.
     e.preventDefault();
     e.stopImmediatePropagation();
-    navigate(dir, {});
+    if (!busy) navigate(dir, {});
+  }
+
+  // Có được tải lại cả trang sang url không. Khi "Auto play & next" bật, trang vừa tải xong sẽ tự bật
+  // "tự mở khoá chương" (#chapterAutoLoad) nếu chương đó là VIP chưa mở khoá, tức là tự mua chương.
+  // Nên chỉ tải lại trang khi công tắc đó tắt.
+  function reloadAllowed() {
+    return !WN.autonextOn();
+  }
+
+  // Chờ lượt loadAudio đang chạy (nếu có) xong, tối đa 5 giây, để stream chương cũ không nạp đè lên
+  // chương mới.
+  function waitLoadIdle() {
+    return new Promise(function (resolve) {
+      WN.waitFor(function () { return !WN.isLoading(); }, 5000, function () { resolve(); });
+    });
   }
 
   function goTo(url, opts) {
     if (busy) return;
     busy = true;
+    var wasLoaded = !!window.loaded;
     var p = prefetch && prefetch.url === url && Date.now() - prefetch.at < PREFETCH_MAX_AGE
       ? prefetch.promise.catch(function () { return null; })
       : Promise.resolve(null);
@@ -90,21 +103,34 @@ WN.define('autonext', function (WN) {
     }).then(function (ch) {
       if (!ch.token || !ch.hasContent) {
         if (opts.auto) {
-          WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.');
+          WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
           return;
         }
+        if (!reloadAllowed()) {
+          WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Không mở trang chương vì "Auto play & next" đang bật sẽ làm trang tự mua. Muốn mở khoá thì tắt công tắc đó rồi bấm lại.', 'error');
+          return;
+        }
+        location.href = url; // "Auto play & next" tắt: trang chương hiện cách mở khoá, không tự mua
+        return;
+      }
+      return waitLoadIdle().then(function () {
+        applyChapter(ch);
+        WN.emit('chapterchange', WN.chapter());
+        if (opts.autoplay) return WN.play();
+        if (!wasLoaded) {
+          WN.updatePlayButton(); // chưa từng bấm Phát: không nạp audio, chờ người dùng
+          return;
+        }
+        return WN.ensureLoaded().then(function () { WN.updatePlayButton(); });
+      });
+    }).catch(function (e) {
+      if (reloadAllowed() && !opts.auto) {
+        WN.warn('autonext', 'chuyển chương liền mạch lỗi, tải lại trang', e);
         location.href = url;
         return;
       }
-      applyChapter(ch);
-      WN.emit('chapterchange', WN.chapter());
-      return WN.ensureLoaded().then(function () {
-        if (opts.autoplay) return WN.play();
-        WN.updatePlayButton();
-      });
-    }).catch(function (e) {
-      WN.warn('autonext', 'chuyển chương liền mạch lỗi, tải lại trang', e);
-      location.href = url;
+      WN.warn('autonext', 'chuyển chương liền mạch lỗi', e);
+      WN.notify('Không tải được chương ' + (opts.auto ? 'sau' : 'mới') + ' (mạng?). Đã dừng, bấm lại để thử.', 'error');
     }).then(function () {
       busy = false;
     });
@@ -124,7 +150,12 @@ WN.define('autonext', function (WN) {
       var nxts = doc.querySelectorAll('.reader__actions a[rel="' + rel + '"]');
       Array.prototype.forEach.call(curs, function (a, i) {
         var b = nxts[i] || nxts[0];
-        if (!b) return;
+        if (!b) {
+          // Chương mới không có link này (ví dụ chương cuối): tắt link, đừng giữ link của chương trước.
+          a.setAttribute('href', 'javascript:void(0)');
+          a.setAttribute('disabled', '');
+          return;
+        }
         ['href', 'disabled', 'title'].forEach(function (attr) {
           if (b.hasAttribute(attr)) a.setAttribute(attr, b.getAttribute(attr));
           else a.removeAttribute(attr);

@@ -40,6 +40,7 @@ WN.define('recover', function (WN) {
   var chapterGen = 0;
   var ownPlay = false;
   var ownPlayTimer = 0;
+  var userPaused = false;
 
   if (stallEnabled) {
     setInterval(onTick, CHECK_INTERVAL_MS);
@@ -189,6 +190,8 @@ WN.define('recover', function (WN) {
 
   function onPause() {
     try {
+      // Dừng trong lúc phục hồi mà không phải do loadAudio (nó tự pause() khi nạp) = người dùng dừng.
+      if (recovering && !WN.isLoading()) userPaused = true;
       // Người dùng chủ động dừng trong lúc đang chờ thử lại thì huỷ lịch thử lại để khỏi tự phát lại.
       if (stallEnabled && pendingRetry && !recovering && !WN.isLoading() && !isAutonextBusy()) {
         pendingRetry = false;
@@ -259,6 +262,11 @@ WN.define('recover', function (WN) {
 
   function onChapterChange() {
     chapterGen++;
+    // Lượt phục hồi của chương cũ (nếu đang chạy) tự bỏ khi thấy chapterGen đổi; trạng thái của chương
+    // mới bắt đầu sạch ngay.
+    recovering = false;
+    recoverPromise = null;
+    userPaused = false;
     attempts = 0;
     gaveUp = false;
     pendingRetry = false;
@@ -286,6 +294,11 @@ WN.define('recover', function (WN) {
 
     doRecover(savedTime).then(function (ok) {
       if (gen !== chapterGen) return;
+      if (userPaused) {
+        // Người dùng đã dừng: không lên lịch thử lại (thử lại sẽ tự phát).
+        pendingRetry = false;
+        return;
+      }
       var delay = BACKOFF_MS[Math.min(attempts - 1, BACKOFF_MS.length - 1)];
       if (ok) {
         normalSince = Date.now();
@@ -324,14 +337,18 @@ WN.define('recover', function (WN) {
     var target = typeof t === 'number' && isFinite(t) && t >= 0 ? t : 0;
     var gen = chapterGen;
     recovering = true;
+    userPaused = false;
 
     var p = ensureToken(gen).then(function () {
       if (gen !== chapterGen) throw new Error('chapterchange');
+      if (userPaused) throw new Error('userpause');
       window.loaded = false;
       return WN.ensureLoaded();
     }).then(function () {
       if (gen !== chapterGen) throw new Error('chapterchange');
       WN.seek(target);
+      // Người dùng bấm Dừng trong lúc đang phục hồi: nạp xong thì thôi, không tự phát.
+      if (userPaused) throw new Error('userpause');
       ownPlay = true;
       if (ownPlayTimer) {
         clearTimeout(ownPlayTimer);
@@ -356,12 +373,17 @@ WN.define('recover', function (WN) {
       return true;
     }, function (err) {
       clearOwnPlay();
-      if (err && err.message === 'chapterchange') return false;
+      if (err && (err.message === 'chapterchange' || err.message === 'userpause')) {
+        if (err.message === 'userpause') WN.log('recover', 'người dùng dừng, thôi phục hồi');
+        return false;
+      }
       WN.warn('recover', 'phục hồi lỗi', err);
       return false;
     }).then(function (ok) {
-      recovering = false;
-      recoverPromise = null;
+      if (recoverPromise === p) {
+        recovering = false;
+        recoverPromise = null;
+      }
       return ok;
     });
 

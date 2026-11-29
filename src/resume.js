@@ -284,14 +284,16 @@ WN.define('resume', function (WN) {
     }
 
     var skipped = !(isFinite(dur) && rec.time <= dur - 1 && target <= dur - 1);
+    // Huỷ lần cuộn trễ (tính theo map tạm, số dòng có thể khác map thật).
+    clearPending(true);
     if (!skipped) {
       var ok = WN.seek(target);
       WN.log('resume', 'tua khôi phục tới', Math.round(target * 10) / 10, 's', ok ? '' : '(không tua được)');
+      // Chưa phát (ví dụ trang tự phát bị chặn) thì follow không cuộn: cuộn tới dòng thật.
+      if (ok && audio.paused) WN.scrollToLine(WN.lineAt(target), false);
     } else {
       WN.log('resume', 'bỏ qua khôi phục vì quá gần cuối chương', target, dur);
     }
-
-    clearPending(skipped);
   }
 
   function onUserSeek() {
