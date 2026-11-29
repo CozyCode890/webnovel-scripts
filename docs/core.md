@@ -53,7 +53,7 @@ sửa cả file này.
 | `line` | `{index, prev, count}` | dòng đang đọc đổi. `index = -1` khi audio chưa nạp. Báo theo `timeupdate`, `seeked`, `emptied`, `loadedmetadata` và mỗi khung hình khi trang hiện (khi tắt màn hình chỉ còn `timeupdate`, khoảng 4 lần/giây). |
 | `mapbuilt` | `{count}` | `buildTTSMap` vừa dựng lại map dòng (audio nạp xong, đổi cỡ chữ, `WN.lines()`). |
 | `chapterchange` | kết quả `WN.chapter()` | module autonext vừa thay nội dung sang chương khác (URL đã đổi, audio chưa nạp). |
-| `userseek` | `{index}` | người dùng chọn nghe từ một dòng (`WN.seekToLine(..., {user: true})`). |
+| `userseek` | `{index}` | người dùng chọn nghe từ một dòng (`WN.seekToLine(..., {user: true})`), báo ngay khi gọi, trước khi audio nạp xong (chỉ số có thể đổi sau khi map dựng lại). |
 | `loadstart` / `streamready` | `{}` | `loadAudio` của trang bắt đầu / nạp xong playlist. |
 | `error` | `{tag, error}` | `WN.error` được gọi. |
 
@@ -68,10 +68,10 @@ Không chạy khi tab ẩn hoặc tắt màn hình.
 | `WN.content()` | `#chapter-c` |
 | `WN.chapter()` | `{storyId, story, slug, number, chapId, title, url, cover}` từ biến của trang (`story_id`, `sname`, `slug`, `cnumber`, `chap_id`), `.reader__chapter`, `meta[property="og:image"]`. Số thiếu là `null`. |
 | `WN.navUrl('next' \| 'prev')` | URL chương sau/trước, `null` nếu không có |
-| `WN.go(dir, opts?)` | chuyển chương. Module autonext bật: liền mạch (không tải lại trang). Không thì tải trang chương đó. `opts.autoplay`: phát sau khi chuyển (mặc định: nếu đang phát). |
+| `WN.go(dir, opts?)` | chuyển chương. Module autonext bật: liền mạch (không tải lại trang). Không thì tải trang chương đó; riêng khi "Auto play & next" đang bật thì chỉ tải khi chương đó có token (trang chương VIP chưa mở khoá vừa tải sẽ tự bật mở khoá, tức tự mua). `opts.autoplay`: phát sau khi chuyển (mặc định: nếu đang phát). |
 | `WN.setNavigator(fn)` | (chỉ autonext) đăng ký `fn(dir, opts)` cho `WN.go` |
 | `WN.autonextOn()` | công tắc "Auto play & next" (`#autonext`) của trang đang bật |
-| `WN.fetchChapter(url)` | `Promise<{url, doc, title, token, hasContent, vars}>`: tải trang chương có cookie; `token = null` khi chương chưa nghe được |
+| `WN.fetchChapter(url, timeoutMs?)` | `Promise<{url, doc, title, token, hasContent, vars}>`: tải trang chương có cookie; `token = null` khi chương chưa nghe được; quá `timeoutMs` (mặc định 20 s) thì huỷ và báo lỗi |
 | `WN.readPageVars(doc)` | biến chương trong script inline của `doc` |
 
 ## Dòng và thời gian
@@ -98,11 +98,11 @@ Không chạy khi tab ẩn hoặc tắt màn hình.
 | `WN.hasToken()` | `#audio1[data-token]` có token dùng được |
 | `WN.isLoaded()` | `window.loaded` và audio có thời lượng |
 | `WN.isLoading()` | `loadAudio` của trang đang chạy (chưa quá 20 giây) |
-| `WN.ensureLoaded(timeoutMs?)` | `Promise`: nạp stream nếu cần (gọi `loadAudio` của trang, không phát), xong khi có metadata và map. Lỗi: `Error('notoken')`, `Error('timeout')`, `Error('noaudio')`. |
+| `WN.ensureLoaded(timeoutMs?)` | `Promise`: nạp stream nếu cần (gọi `loadAudio` của trang, không phát), xong khi có metadata và map. Lỗi: `Error('notoken')`, `Error('timeout')`, `Error('noaudio')`, `Error('chapterchange')` (đổi chương trong lúc chờ). |
 | `WN.play()` | nạp nếu cần, đặt `playbackRate = WN.speed()`, phát. `Promise<boolean>`, không reject; bị chặn tự phát thì tự báo. |
 | `WN.pause()` | dừng |
 | `WN.seek(t)` | tua tới giây `t` (chỉ khi đã nạp), trả `boolean` |
-| `WN.seekToLine(target, opts?)` | tua tới đầu dòng. `target`: chỉ số dòng hoặc node trong dòng. `opts.play`: phát sau khi tua. `opts.user`: báo `userseek`. Nạp audio nếu cần. `Promise<boolean>`, không reject. |
+| `WN.seekToLine(target, opts?)` | tua tới đầu dòng. `target`: chỉ số dòng hoặc node trong dòng. `opts.play`: phát sau khi tua. `opts.user`: báo `userseek`. Nạp audio nếu cần. Có lần gọi mới hơn hoặc đổi chương trong lúc nạp thì lần cũ bỏ (trả `false`). `Promise<boolean>`, không reject. |
 | `WN.speed()` | tốc độ ở `#speed` (hoặc `localStorage.tts_speed`), mặc định 1 |
 | `WN.updatePlayButton()` | vẽ lại nút Phát/Dừng của trang |
 
