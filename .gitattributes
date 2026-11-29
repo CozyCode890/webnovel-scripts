@@ -1,0 +1,6 @@
+# Mọi file văn bản lưu xuống dòng kiểu LF.
+* text=auto eol=lf
+
+# File sinh ra: giữ nguyên từng byte để sha256 trong index.json khớp với file GitHub trả về.
+scripts/*.user.js -text
+index.json -text
