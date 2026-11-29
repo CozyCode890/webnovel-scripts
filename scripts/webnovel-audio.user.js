@@ -19,7 +19,7 @@
   'use strict';
 
   var WN_META = {"id": "webnovel-audio", "version": "0.2.0", "minApp": 1};
-  var WN_SETTINGS = {"schema": 1, "id": "webnovel-audio", "items": [{"key": "autonext.enabled", "type": "bool", "default": true, "label": "Chuyển chương liền mạch", "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Tự chuyển chương\" của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."}, {"key": "highlight.enabled", "type": "bool", "default": true, "label": "Tô sáng đúng dòng đang đọc", "help": "Sửa lỗi tô sáng chạy trước giọng đọc một dòng."}, {"key": "recover.enabled", "type": "bool", "default": true, "label": "Tự nạp lại khi audio bị đứng", "help": "Audio đang phát mà không chạy tiếp thì nạp lại đúng chỗ đó, lấy token mới nếu cần."}, {"key": "recover.stallSeconds", "type": "int", "default": 10, "min": 5, "max": 60, "unit": "giây", "label": "Coi là bị đứng sau", "parent": "recover.enabled"}, {"key": "recover.rewind", "type": "bool", "default": true, "label": "Nghe lại từ đầu câu sau khi dừng", "help": "Bấm phát lại sau khi bị ngắt hoặc dừng lâu thì đọc lại từ đầu dòng đang đọc."}, {"key": "recover.rewindAfterSeconds", "type": "int", "default": 5, "min": 1, "max": 600, "unit": "giây", "label": "Dừng lâu hơn", "parent": "recover.rewind"}, {"key": "tapToListen.enabled", "type": "bool", "default": true, "label": "Chạm giữ dòng để nghe từ dòng đó", "help": "Chạm giữ ngắn vào một dòng thì audio nhảy tới đầu dòng đó."}, {"key": "tapToListen.holdMs", "type": "int", "default": 100, "min": 50, "max": 600, "unit": "ms", "label": "Thời gian chạm giữ", "parent": "tapToListen.enabled"}, {"key": "follow.enabled", "type": "bool", "default": true, "label": "Tự cuộn theo dòng đang đọc", "help": "Tự cuộn tay thì ngừng tự cuộn và hiện nút \"Về dòng đang đọc\"."}, {"key": "follow.position", "type": "int", "default": 33, "min": 10, "max": 60, "unit": "%", "label": "Vị trí dòng đang đọc (tính từ trên xuống)", "parent": "follow.enabled"}, {"key": "speed.enabled", "type": "bool", "default": true, "label": "Menu tốc độ kiểu YouTube", "help": "Số to, nút −/+, thanh kéo 0.5x–2.5x, nút chọn nhanh. Một tốc độ cho mọi truyện."}, {"key": "resume.enabled", "type": "bool", "default": true, "label": "Nhớ vị trí đang nghe", "help": "Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp."}, {"key": "mediasession.enabled", "type": "bool", "default": true, "label": "Điều khiển trên màn hình khoá (trong trình duyệt)", "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."}]};
+  var WN_SETTINGS = {"schema": 1, "id": "webnovel-audio", "items": [{"key": "autonext.enabled", "type": "bool", "default": true, "label": "Chuyển chương liền mạch", "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."}, {"key": "highlight.enabled", "type": "bool", "default": true, "label": "Tô sáng đúng dòng đang đọc", "help": "Sửa lỗi tô sáng chạy trước giọng đọc một dòng."}, {"key": "recover.enabled", "type": "bool", "default": true, "label": "Tự nạp lại khi audio bị đứng", "help": "Audio đang phát mà không chạy tiếp thì nạp lại đúng chỗ đó, lấy token mới nếu cần."}, {"key": "recover.stallSeconds", "type": "int", "default": 10, "min": 5, "max": 60, "unit": "giây", "label": "Coi là bị đứng sau", "parent": "recover.enabled"}, {"key": "recover.rewind", "type": "bool", "default": true, "label": "Nghe lại từ đầu câu sau khi dừng", "help": "Bấm phát lại sau khi bị ngắt hoặc dừng lâu thì đọc lại từ đầu dòng đang đọc."}, {"key": "recover.rewindAfterSeconds", "type": "int", "default": 5, "min": 1, "max": 600, "unit": "giây", "label": "Dừng lâu hơn", "parent": "recover.rewind"}, {"key": "tapToListen.enabled", "type": "bool", "default": true, "label": "Chạm giữ dòng để nghe từ dòng đó", "help": "Chạm giữ ngắn vào một dòng thì audio nhảy tới đầu dòng đó."}, {"key": "tapToListen.holdMs", "type": "int", "default": 100, "min": 50, "max": 600, "unit": "ms", "label": "Thời gian chạm giữ", "parent": "tapToListen.enabled"}, {"key": "follow.enabled", "type": "bool", "default": true, "label": "Tự cuộn theo dòng đang đọc", "help": "Tự cuộn tay thì ngừng tự cuộn và hiện nút \"Về dòng đang đọc\"."}, {"key": "follow.position", "type": "int", "default": 33, "min": 10, "max": 60, "unit": "%", "label": "Vị trí dòng đang đọc (tính từ trên xuống)", "parent": "follow.enabled"}, {"key": "speed.enabled", "type": "bool", "default": true, "label": "Menu tốc độ kiểu YouTube", "help": "Số to, nút −/+, thanh kéo 0.5x–2.5x, nút chọn nhanh. Một tốc độ cho mọi truyện."}, {"key": "resume.enabled", "type": "bool", "default": true, "label": "Nhớ vị trí đang nghe", "help": "Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp."}, {"key": "mediasession.enabled", "type": "bool", "default": true, "label": "Điều khiển trên màn hình khoá (trong trình duyệt)", "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."}]};
 
   /* ---------- src/core.js ---------- */
   /*
@@ -1096,27 +1096,1597 @@
 
   /* ---------- src/follow.js ---------- */
   /*
-   * follow.js: (chưa viết, xem .agy/specs/follow.md)
+   * follow.js: tự cuộn mượt theo dòng đang đọc và hiện nút "Về dòng đang đọc" khi người dùng tự cuộn.
+   *
+   * Thay vòng smoothAutoScroll của trang (chỉ dừng 3 giây khi chạm rồi tự bật lại): tắt hẳn vòng gốc,
+   * dùng WN.onFrame để nội suy theo tiến độ đọc trong từng dòng, và giữ trạng thái ngừng theo dõi cho
+   * đến khi người dùng bấm nút, chọn nghe dòng khác hoặc chuyển chương.
    */
   WN.define('follow', function (WN) {
-    return {};
+    var TOUCH_MOVE_PX = 10;
+    var MIN_DIFF_PX = 0.5;
+    var SNAP_SCREENS = 3;
+    var MAX_DT_MS = 100;
+    var SMOOTH_HANDOFF_MS = 600;
+    var LABEL_UP = '↑ Về dòng đang đọc';
+    var LABEL_DOWN = '↓ Về dòng đang đọc';
+    var SCROLL_KEYS = {
+      PageUp: 1,
+      PageDown: 1,
+      ArrowUp: 1,
+      ArrowDown: 1,
+      Home: 1,
+      End: 1,
+      ' ': 1
+    };
+
+    var following = true;
+    var lastFrameAt = 0;
+    var smoothUntil = 0;
+    var touchStart = null;
+    var passiveCapture = { passive: true, capture: true };
+    var passiveOnly = { passive: true };
+
+    // Tắt vòng tự cuộn gốc của trang; rebuildTTSMapDelayed khi đổi cỡ chữ gọi lại tên toàn cục này.
+    window.smoothAutoScroll = function () {};
+    if (window.smoothScrollRAF) {
+      try {
+        cancelAnimationFrame(window.smoothScrollRAF);
+      } catch (e) { /* bỏ qua */ }
+      window.smoothScrollRAF = 0;
+    }
+
+    WN.css(
+      'follow',
+      '.wnfix-follow-btn{' +
+        'position:fixed;' +
+        'left:50%;' +
+        'bottom:96px;' +
+        'bottom:calc(96px + env(safe-area-inset-bottom));' +
+        'transform:translateX(-50%);' +
+        'z-index:2147483000;' +
+        'display:inline-flex;' +
+        'align-items:center;' +
+        'justify-content:center;' +
+        'box-sizing:border-box;' +
+        'min-width:44px;' +
+        'min-height:44px;' +
+        'max-width:calc(100vw - 32px);' +
+        'padding:10px 16px;' +
+        'border-radius:9999px;' +
+        'background:#212121;' +
+        'border:1px solid rgba(255,255,255,.35);' +
+        'color:#fff;' +
+        'font:700 14px/1.2 sans-serif;' +
+        'white-space:nowrap;' +
+        'box-shadow:0 4px 14px rgba(0,0,0,.45);' +
+        'cursor:pointer;' +
+        'user-select:none;' +
+        '-webkit-tap-highlight-color:transparent' +
+      '}' +
+      '.wnfix-follow-btn:active{opacity:.85}' +
+      '.wnfix-follow-btn[hidden]{display:none!important}'
+    );
+
+    var btn = WN.el('button', 'wnfix-follow-btn', LABEL_UP);
+    btn.type = 'button';
+    btn.hidden = true;
+    btn.setAttribute('aria-label', 'Về dòng đang đọc');
+    document.body.appendChild(btn);
+
+    btn.addEventListener('click', onButtonClick);
+    window.addEventListener('wheel', onWheel, passiveCapture);
+    window.addEventListener('touchstart', onTouchStart, passiveCapture);
+    window.addEventListener('touchmove', onTouchMove, passiveCapture);
+    window.addEventListener('touchend', onTouchEnd, passiveCapture);
+    window.addEventListener('touchcancel', onTouchEnd, passiveCapture);
+    window.addEventListener('keydown', onKeyDown, passiveCapture);
+    window.addEventListener('scroll', onScroll, passiveOnly);
+
+    WN.onFrame(onFrame);
+
+    WN.on('userseek', function () {
+      following = true;
+      smoothUntil = 0;
+      updateButton();
+    });
+
+    WN.on('chapterchange', function () {
+      following = true;
+      smoothUntil = 0;
+      touchStart = null;
+      updateButton();
+    });
+
+    WN.on('line', updateButton);
+    WN.on('mapbuilt', updateButton);
+    WN.on('streamready', updateButton);
+    WN.on('loadstart', updateButton);
+
+    return {
+      isFollowing: function () { return following; },
+      attach: attach,
+      detach: detach
+    };
+
+    function getNow() {
+      return window.performance && typeof performance.now === 'function' ? performance.now() : Date.now();
+    }
+
+    function onFrame(info) {
+      try {
+        var now = getNow();
+        var dt = lastFrameAt ? now - lastFrameAt : 16.7;
+        lastFrameAt = now;
+        if (dt < 0) dt = 0;
+        else if (dt > MAX_DT_MS) dt = MAX_DT_MS;
+
+        if (!following) {
+          if (!btn.hidden && (!WN.isLoaded() || !WN.lineCount())) btn.hidden = true;
+          return;
+        }
+        if (!info.playing || !WN.isLoaded()) return;
+        // Chờ cuộn mượt từ nút "Về dòng đang đọc" hoàn tất, tránh huỷ hiệu ứng ngay khung kế tiếp.
+        if (smoothUntil && Date.now() < smoothUntil) return;
+        smoothUntil = 0;
+
+        var map = WN.map();
+        var n = map.length;
+        if (!n) return;
+
+        var i = WN.lineAt(info.t, map);
+        if (i < 0) return;
+        var item = map[i];
+        if (!item || !item.el || !item.el.isConnected) return;
+
+        var dur = item.end - item.start;
+        var progress = dur > 0 ? (info.t - item.start) / dur : 0;
+        if (!isFinite(progress) || progress < 0) progress = 0;
+        else if (progress > 1) progress = 1;
+
+        var curY = window.pageYOffset;
+        var rect = item.el.getBoundingClientRect();
+        var topI = rect.top + curY;
+        var topNext = topI + rect.height;
+        if (i + 1 < n && map[i + 1] && map[i + 1].el && map[i + 1].el.isConnected) {
+          var nextTop = map[i + 1].el.getBoundingClientRect().top + curY;
+          if (nextTop >= topI) topNext = nextTop;
+        }
+
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+        var rawTarget = topI + (topNext - topI) * progress - vh * WN.followPosition();
+        var target = Math.max(0, Math.min(maxScroll, rawTarget));
+        if (!isFinite(target)) return;
+
+        var diff = target - curY;
+        if (Math.abs(diff) < MIN_DIFF_PX) return;
+
+        // Lệch quá xa (vừa chuyển chương hoặc tua xa) thì nhảy thẳng thay vì kéo chậm.
+        if (vh > 0 && Math.abs(diff) > SNAP_SCREENS * vh) {
+          WN.scrollTo(target, false);
+          return;
+        }
+
+        var k = 1 - Math.pow(0.92, dt / 16.7);
+        WN.scrollTo(curY + diff * k, false);
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onButtonClick(e) {
+      try {
+        e.stopPropagation();
+        attach();
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onWheel(e) {
+      try {
+        if (!WN.isLoaded()) return;
+        if (isIgnoredTarget(e.target)) return;
+        detach();
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onTouchStart(e) {
+      try {
+        var list = e.touches && e.touches.length ? e.touches : e.changedTouches;
+        if (!list || list.length !== 1) {
+          touchStart = null;
+          return;
+        }
+        var t = list[0];
+        if (isIgnoredTarget(e.target) || isIgnoredTarget(t.target)) {
+          touchStart = null;
+          return;
+        }
+        touchStart = { id: t.identifier, y: t.clientY };
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onTouchMove(e) {
+      try {
+        if (!touchStart) return;
+        var t = findTouch(e.touches, touchStart.id) || findTouch(e.changedTouches, touchStart.id);
+        if (!t) return;
+        if (Math.abs(t.clientY - touchStart.y) > TOUCH_MOVE_PX) {
+          touchStart = null;
+          if (WN.isLoaded()) detach();
+        }
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onTouchEnd(e) {
+      try {
+        if (!touchStart) return;
+        if (!e.touches || !e.touches.length || !findTouch(e.touches, touchStart.id)) {
+          touchStart = null;
+        }
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onKeyDown(e) {
+      try {
+        if (!WN.isLoaded()) return;
+        if (!SCROLL_KEYS[e.key]) return;
+        if (isIgnoredTarget(e.target) || isEditable(e.target)) return;
+        detach();
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function onScroll() {
+      try {
+        if (!following && !btn.hidden) updateButtonLabel();
+      } catch (err) {
+        WN.error('follow', err);
+      }
+    }
+
+    function attach() {
+      following = true;
+      updateButton();
+      var idx = WN.currentLine();
+      if (idx >= 0 && WN.scrollToLine(idx, true)) {
+        smoothUntil = Date.now() + SMOOTH_HANDOFF_MS;
+      } else {
+        smoothUntil = 0;
+      }
+      WN.log('follow', 'theo dõi lại', idx);
+    }
+
+    function detach() {
+      var wasFollowing = following;
+      following = false;
+      smoothUntil = 0;
+      if (wasFollowing) WN.log('follow', 'ngừng tự cuộn');
+      updateButton();
+    }
+
+    function shouldShowButton() {
+      return !following && WN.isLoaded() && WN.lineCount() > 0;
+    }
+
+    function updateButton() {
+      var show = shouldShowButton();
+      btn.hidden = !show;
+      if (show) updateButtonLabel();
+    }
+
+    function updateButtonLabel() {
+      var map = WN.map();
+      var idx = WN.currentLine();
+      var item = idx >= 0 ? map[idx] : null;
+      if (!item || !item.el || !item.el.isConnected) return;
+      var rect = item.el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      var label = rect.top > vh * WN.followPosition() ? LABEL_DOWN : LABEL_UP;
+      if (btn.textContent !== label) btn.textContent = label;
+    }
+
+    function findTouch(list, id) {
+      if (!list) return null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].identifier === id) return list[i];
+      }
+      return null;
+    }
+
+    function isIgnoredTarget(node) {
+      if (!node) return false;
+      if (WN.isUi(node)) return true;
+      var el = node.nodeType === 1 ? node : node.parentElement;
+      return !!(el && el.closest && el.closest('#panel-tts'));
+    }
+
+    function isEditable(node) {
+      var el = node && (node.nodeType === 1 ? node : node.parentElement);
+      if (!el) return false;
+      if (el.isContentEditable) return true;
+      var tag = el.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      return !!(el.closest && el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]'));
+    }
   });
 
   /* ---------- src/speed.js ---------- */
   /*
-   * speed.js: (chưa viết, xem .agy/specs/speed.md)
+   * speed.js: menu chỉnh tốc độ đọc kiểu YouTube (0.5x–2.5x, bước 0.05) và nhớ tốc độ chung cho mọi truyện.
+   *
+   * Trang gốc chỉ có 4 mức trong #speed (0.75, 1, 1.25, 1.5) và ghi thẳng $('#speed').val() vào
+   * localStorage.tts_speed qua saveSettings(). Nếu tts_speed chứa giá trị ngoài 4 mức này thì lần tải
+   * sau của trang sẽ lỗi playbackRate = NaN. Do đó:
+   * - Lưu tốc độ chính xác ở WN.store ('wnfix.speed') kèm giá trị gần nhất đã ghi vào tts_speed.
+   * - Thêm option tạm vào #speed để trang đọc được đúng tốc độ hiện tại (khi bấm Phát / nạp metadata).
+   * - Bọc saveSettings() để luôn giữ tts_speed nằm trong danh sách option gốc của trang.
    */
   WN.define('speed', function (WN) {
-    return {};
+    var STORE_KEY = 'wnfix.speed';
+    var MIN = 0.5;
+    var MAX = 2.5;
+    var STEP = 0.05;
+    var SNAP_TOL = 0.05;
+    var HOLD_DELAY_MS = 400;
+    var HOLD_INTERVAL_MS = 120;
+    var DEFAULT_PAGE_VALUES = ['0.75', '1', '1.25', '1.5'];
+    var MARKS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
+
+    var selectEl = document.getElementById('speed');
+    var pageValues = readPageValues(selectEl);
+    var current = 1;
+    var lastSaved = null;
+    var btnEl = null;
+
+    var isOpen = false;
+    var overlayEl = null;
+    var panelEl = null;
+    var bigEl = null;
+    var remEl = null;
+    var minusBtn = null;
+    var plusBtn = null;
+    var sliderEl = null;
+    var fillEl = null;
+    var thumbEl = null;
+    var chipsWrapEl = null;
+    var chipItems = [];
+
+    var dragging = false;
+    var dragPointerId = null;
+    var dragValue = 1;
+    var snappedMark = null;
+    var activeHold = null;
+
+    installCss();
+    wrapSaveSettings();
+
+    if (selectEl) {
+      setupTriggerButton();
+      selectEl.addEventListener('change', onSelectChange);
+    }
+
+    var audioEl = WN.audio();
+    if (audioEl) {
+      audioEl.addEventListener('loadedmetadata', onAudioEvent);
+      audioEl.addEventListener('durationchange', onAudioEvent);
+      audioEl.addEventListener('timeupdate', onAudioTimeUpdate);
+      audioEl.addEventListener('emptied', onAudioEvent);
+      audioEl.addEventListener('play', onAudioPlay);
+    }
+    WN.on('chapterchange', function () {
+      if (isOpen) updateRemaining();
+    });
+
+    // Khôi phục tốc độ: ưu tiên giá trị của script nếu trang chưa đổi tts_speed khi tắt script.
+    var initial = resolveInitialSpeed();
+    apply(initial, true);
+    WN.log('speed', 'khởi tạo', current);
+
+    return {
+      get: function () { return current; },
+      set: function (v) { apply(v, true); return current; },
+      open: open,
+      close: close,
+      nearest: nearest
+    };
+
+    /* ================= LƯU & ĐỒNG BỘ TỐC ĐỘ ================= */
+
+    function readPageValues(sel) {
+      var vals = [];
+      if (sel && sel.options) {
+        for (var i = 0; i < sel.options.length; i++) {
+          var opt = sel.options[i];
+          if (opt.classList && opt.classList.contains('wnfix-speed-opt')) continue;
+          var num = parseFloat(opt.value);
+          if (isFinite(num) && num > 0) vals.push(opt.value);
+        }
+      }
+      return vals.length ? vals : DEFAULT_PAGE_VALUES.slice();
+    }
+
+    function nearest(v) {
+      var num = parseFloat(v);
+      if (!isFinite(num)) num = current;
+      var best = pageValues[0];
+      var bestDiff = Math.abs(parseFloat(best) - num);
+      for (var i = 1; i < pageValues.length; i++) {
+        var diff = Math.abs(parseFloat(pageValues[i]) - num);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = pageValues[i];
+        }
+      }
+      return String(best);
+    }
+
+    function readPageSpeed() {
+      try {
+        return localStorage.getItem('tts_speed');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writePageSpeed(val) {
+      try {
+        localStorage.setItem('tts_speed', val);
+      } catch (e) {
+        WN.warn('speed', 'ghi tts_speed lỗi', e);
+      }
+    }
+
+    function resolveInitialSpeed() {
+      var saved = WN.store.get(STORE_KEY, null);
+      var ts = readPageSpeed();
+      var tsEmpty = ts == null || String(ts).trim() === '';
+      var savedValid = !!(
+        saved &&
+        typeof saved === 'object' &&
+        typeof saved.v === 'number' &&
+        isFinite(saved.v) &&
+        saved.v > 0
+      );
+      if (savedValid && (tsEmpty || ts === saved.page)) {
+        return saved.v;
+      }
+      var tsNum = tsEmpty ? NaN : parseFloat(ts);
+      if (isFinite(tsNum) && tsNum > 0) {
+        return tsNum;
+      }
+      return WN.speed();
+    }
+
+    function clampRound(v) {
+      var n = parseFloat(v);
+      if (!isFinite(n)) n = current || 1;
+      n = Math.round(n * 100) / 100;
+      if (n < MIN) n = MIN;
+      if (n > MAX) n = MAX;
+      return n;
+    }
+
+    function apply(v, save) {
+      v = clampRound(v);
+      current = v;
+
+      syncSelect(v);
+      applyPlaybackRate(v);
+
+      if (save) {
+        var pageVal = nearest(v);
+        WN.store.set(STORE_KEY, { v: v, page: pageVal });
+        writePageSpeed(pageVal);
+        if (lastSaved !== null && Math.abs(lastSaved - v) >= 0.001) {
+          WN.log('speed', 'đổi tốc độ', v);
+        }
+        lastSaved = v;
+      }
+
+      updateButton();
+      updatePanel();
+    }
+
+    function syncSelect(v) {
+      if (!selectEl) return;
+      var valStr = String(+v.toFixed(2));
+      var matched = null;
+      var oldCustoms = [];
+      var opts = selectEl.options;
+      for (var i = 0; i < opts.length; i++) {
+        var opt = opts[i];
+        if (opt.classList && opt.classList.contains('wnfix-speed-opt')) {
+          oldCustoms.push(opt);
+          continue;
+        }
+        var num = parseFloat(opt.value);
+        if (isFinite(num) && Math.abs(num - v) < 0.001) {
+          matched = opt;
+        }
+      }
+      if (matched) {
+        for (var j = 0; j < oldCustoms.length; j++) oldCustoms[j].remove();
+        selectEl.value = matched.value;
+        return;
+      }
+      var keep = null;
+      for (var k = 0; k < oldCustoms.length; k++) {
+        if (!keep && oldCustoms[k].value === valStr) {
+          keep = oldCustoms[k];
+        } else {
+          oldCustoms[k].remove();
+        }
+      }
+      if (!keep) {
+        keep = WN.el('option', 'wnfix-speed-opt', valStr + 'x');
+        keep.value = valStr;
+        selectEl.appendChild(keep);
+      }
+      selectEl.value = keep.value;
+    }
+
+    function applyPlaybackRate(v) {
+      var a = WN.audio();
+      if (!a) return;
+      try {
+        a.playbackRate = v;
+      } catch (e) {
+        WN.warn('speed', 'đặt playbackRate lỗi', e);
+      }
+    }
+
+    // Bọc saveSettings của trang: sau khi trang ghi tts_speed = $('#speed').val(),
+    // khôi phục lại giá trị gần nhất thuộc 4 option gốc để tránh lỗi khi tải lại trang.
+    function wrapSaveSettings() {
+      if (typeof window.saveSettings !== 'function') return;
+      var orig = window.saveSettings;
+      window.saveSettings = function () {
+        var r;
+        try {
+          r = orig.apply(this, arguments);
+        } finally {
+          writePageSpeed(nearest(current));
+        }
+        return r;
+      };
+    }
+
+    function onSelectChange() {
+      try {
+        var v = parseFloat(selectEl.value);
+        if (isFinite(v) && v > 0) apply(v, true);
+      } catch (e) {
+        WN.error('speed', e);
+      }
+    }
+
+    function onAudioEvent() {
+      try {
+        // Đảm bảo giữ đúng tốc độ sau khi trình phát nạp stream mới (nhất là khi không có #speed).
+        var a = WN.audio();
+        if (a && Math.abs(a.playbackRate - current) > 0.001) {
+          applyPlaybackRate(current);
+        }
+        if (isOpen) updateRemaining();
+      } catch (e) {
+        WN.error('speed', e);
+      }
+    }
+
+    function onAudioPlay() {
+      try {
+        if (!selectEl) applyPlaybackRate(current);
+        if (isOpen) updateRemaining();
+      } catch (e) {
+        WN.error('speed', e);
+      }
+    }
+
+    function onAudioTimeUpdate() {
+      try {
+        if (isOpen) updateRemaining();
+      } catch (e) {
+        WN.error('speed', e);
+      }
+    }
+
+    /* ================= NÚT MỞ BẢNG ================= */
+
+    function setupTriggerButton() {
+      selectEl.classList.add('wnfix-speed-hidden');
+      btnEl = WN.el('button', 'wnfix-speed-btn', formatShort(current));
+      btnEl.type = 'button';
+      btnEl.setAttribute('aria-label', 'Tốc độ đọc');
+      btnEl.setAttribute('aria-haspopup', 'dialog');
+      btnEl.addEventListener('click', function (e) {
+        try {
+          e.preventDefault();
+          e.stopPropagation();
+          open();
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+      if (selectEl.parentNode) {
+        selectEl.parentNode.insertBefore(btnEl, selectEl.nextSibling);
+      }
+    }
+
+    function updateButton() {
+      if (btnEl) btnEl.textContent = formatShort(current);
+    }
+
+    function formatShort(v) {
+      return String(+v.toFixed(2)) + 'x';
+    }
+
+    function formatBig(v) {
+      return v.toFixed(2) + 'x';
+    }
+
+    function formatChip(v) {
+      return v === Math.floor(v) ? v.toFixed(1) : String(v);
+    }
+
+    /* ================= BẢNG TỐC ĐỘ ================= */
+
+    function ensurePanel() {
+      if (overlayEl) return;
+
+      overlayEl = WN.el('div', 'wnfix-speed-overlay');
+      overlayEl.addEventListener('click', function (e) {
+        try {
+          e.stopPropagation();
+          if (e.target === overlayEl) close();
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+
+      panelEl = WN.el('div', 'wnfix-speed-panel');
+      panelEl.setAttribute('role', 'dialog');
+      panelEl.setAttribute('aria-modal', 'true');
+      panelEl.setAttribute('aria-label', 'Tốc độ đọc');
+
+      bigEl = WN.el('div', 'wnfix-speed-big', formatBig(current));
+      remEl = WN.el('div', 'wnfix-speed-rem');
+
+      var rowEl = WN.el('div', 'wnfix-speed-row');
+      minusBtn = createStepButton('\u2212', 'Giảm tốc độ', -1);
+      plusBtn = createStepButton('+', 'Tăng tốc độ', 1);
+
+      sliderEl = WN.el('div', 'wnfix-speed-slider');
+      sliderEl.setAttribute('role', 'slider');
+      sliderEl.setAttribute('tabindex', '0');
+      sliderEl.setAttribute('aria-label', 'Thanh chọn tốc độ');
+      sliderEl.setAttribute('aria-valuemin', String(MIN));
+      sliderEl.setAttribute('aria-valuemax', String(MAX));
+
+      var trackEl = WN.el('div', 'wnfix-speed-track');
+      fillEl = WN.el('div', 'wnfix-speed-fill');
+      thumbEl = WN.el('div', 'wnfix-speed-thumb');
+      trackEl.appendChild(fillEl);
+      trackEl.appendChild(thumbEl);
+      sliderEl.appendChild(trackEl);
+      bindSliderEvents();
+
+      rowEl.appendChild(minusBtn);
+      rowEl.appendChild(sliderEl);
+      rowEl.appendChild(plusBtn);
+
+      chipsWrapEl = WN.el('div', 'wnfix-speed-chips');
+      chipItems = [];
+      for (var i = 0; i < MARKS.length; i++) {
+        chipItems.push(createChip(MARKS[i]));
+      }
+
+      panelEl.appendChild(bigEl);
+      panelEl.appendChild(remEl);
+      panelEl.appendChild(rowEl);
+      panelEl.appendChild(chipsWrapEl);
+      overlayEl.appendChild(panelEl);
+      document.body.appendChild(overlayEl);
+
+      document.addEventListener('keydown', onDocumentKeyDown);
+    }
+
+    function createStepButton(symbol, label, dir) {
+      var btn = WN.el('button', 'wnfix-speed-step', symbol);
+      btn.type = 'button';
+      btn.setAttribute('aria-label', label);
+
+      var suppressClick = false;
+      var suppressTimer = 0;
+
+      function clearSuppress() {
+        suppressClick = false;
+        if (suppressTimer) {
+          clearTimeout(suppressTimer);
+          suppressTimer = 0;
+        }
+      }
+
+      function stepOnce(save) {
+        var next = clampRound(current + dir * STEP);
+        if (next !== current || save) apply(next, save);
+      }
+
+      function stopHold(commit) {
+        if (!activeHold || activeHold.btn !== btn) return;
+        if (activeHold.delayTimer) clearTimeout(activeHold.delayTimer);
+        if (activeHold.repeatTimer) clearInterval(activeHold.repeatTimer);
+        var pid = activeHold.pointerId;
+        activeHold = null;
+        try {
+          if (pid != null && btn.hasPointerCapture && btn.hasPointerCapture(pid)) {
+            btn.releasePointerCapture(pid);
+          }
+        } catch (e) { /* bỏ qua */ }
+        if (commit) apply(current, true);
+      }
+
+      btn.addEventListener('pointerdown', function (e) {
+        try {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          if (activeHold) activeHold.stop(true);
+          clearSuppress();
+          suppressClick = true;
+
+          try { btn.setPointerCapture(e.pointerId); } catch (err) { /* bỏ qua */ }
+          stepOnce(false);
+
+          var state = {
+            btn: btn,
+            pointerId: e.pointerId,
+            delayTimer: 0,
+            repeatTimer: 0,
+            stop: stopHold
+          };
+          activeHold = state;
+          state.delayTimer = setTimeout(function () {
+            try {
+              if (activeHold !== state) return;
+              state.delayTimer = 0;
+              stepOnce(false);
+              state.repeatTimer = setInterval(function () {
+                try {
+                  if (activeHold !== state) return;
+                  stepOnce(false);
+                } catch (err) {
+                  WN.error('speed', err);
+                  stopHold(false);
+                }
+              }, HOLD_INTERVAL_MS);
+            } catch (err) {
+              WN.error('speed', err);
+              stopHold(false);
+            }
+          }, HOLD_DELAY_MS);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+
+      function onRelease(e) {
+        try {
+          if (!activeHold || activeHold.btn !== btn) return;
+          if (e && e.pointerId != null && activeHold.pointerId !== e.pointerId) return;
+          stopHold(true);
+          if (suppressTimer) clearTimeout(suppressTimer);
+          suppressTimer = setTimeout(clearSuppress, 300);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      }
+
+      btn.addEventListener('pointerup', onRelease);
+      btn.addEventListener('pointercancel', onRelease);
+      btn.addEventListener('lostpointercapture', onRelease);
+      btn.addEventListener('contextmenu', function (e) {
+        try { e.preventDefault(); } catch (err) { WN.error('speed', err); }
+      });
+      btn.addEventListener('click', function (e) {
+        try {
+          e.preventDefault();
+          e.stopPropagation();
+          if (suppressClick) {
+            clearSuppress();
+            return;
+          }
+          stepOnce(true);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+
+      return btn;
+    }
+
+    function createChip(val) {
+      var wrap = WN.el('div', 'wnfix-speed-chip-wrap');
+      var chip = WN.el('button', 'wnfix-speed-chip', formatChip(val));
+      chip.type = 'button';
+      chip.addEventListener('click', function (e) {
+        try {
+          e.preventDefault();
+          e.stopPropagation();
+          apply(val, true);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+      wrap.appendChild(chip);
+      if (val === 1) {
+        wrap.appendChild(WN.el('div', 'wnfix-speed-normal', 'Bình thường'));
+      }
+      chipsWrapEl.appendChild(wrap);
+      return { v: val, el: chip, wrap: wrap };
+    }
+
+    function bindSliderEvents() {
+      sliderEl.addEventListener('pointerdown', function (e) {
+        try {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          dragging = true;
+          dragPointerId = e.pointerId;
+          snappedMark = findExactMark(current);
+          try { sliderEl.setPointerCapture(e.pointerId); } catch (err) { /* bỏ qua */ }
+          dragValue = valueFromClientX(e.clientX);
+          apply(dragValue, false);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+
+      sliderEl.addEventListener('pointermove', function (e) {
+        try {
+          if (!dragging || e.pointerId !== dragPointerId) return;
+          e.preventDefault();
+          var v = valueFromClientX(e.clientX);
+          if (v !== dragValue) {
+            dragValue = v;
+            apply(v, false);
+          }
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+
+      function onSliderEnd(e) {
+        try {
+          if (!dragging) return;
+          if (e && e.pointerId != null && e.pointerId !== dragPointerId) return;
+          var pid = dragPointerId;
+          dragging = false;
+          dragPointerId = null;
+          snappedMark = null;
+          try {
+            if (pid != null && sliderEl.hasPointerCapture && sliderEl.hasPointerCapture(pid)) {
+              sliderEl.releasePointerCapture(pid);
+            }
+          } catch (err) { /* bỏ qua */ }
+          apply(dragValue, true);
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      }
+
+      sliderEl.addEventListener('pointerup', onSliderEnd);
+      sliderEl.addEventListener('pointercancel', onSliderEnd);
+      sliderEl.addEventListener('lostpointercapture', onSliderEnd);
+
+      sliderEl.addEventListener('keydown', function (e) {
+        try {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            apply(clampRound(current - STEP), true);
+          } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            apply(clampRound(current + STEP), true);
+          }
+        } catch (err) {
+          WN.error('speed', err);
+        }
+      });
+    }
+
+    function findExactMark(v) {
+      for (var i = 0; i < MARKS.length; i++) {
+        if (Math.abs(MARKS[i] - v) < 0.001) return MARKS[i];
+      }
+      return null;
+    }
+
+    // Tính tốc độ từ vị trí kéo: hút về mốc chọn nhanh nếu cách <= 0.05 (rung nhẹ khi vừa hút mốc mới),
+    // ngược lại làm tròn theo bước 0.05.
+    function valueFromClientX(clientX) {
+      var rect = sliderEl.getBoundingClientRect();
+      if (!(rect.width > 0)) return current;
+      var f = (clientX - rect.left) / rect.width;
+      if (f < 0) f = 0;
+      if (f > 1) f = 1;
+      var raw = MIN + f * (MAX - MIN);
+
+      var near = null;
+      var nearDist = SNAP_TOL + 1e-6;
+      for (var i = 0; i < MARKS.length; i++) {
+        var d = Math.abs(MARKS[i] - raw);
+        if (d <= nearDist) {
+          nearDist = d;
+          near = MARKS[i];
+        }
+      }
+      if (near !== null) {
+        if (snappedMark !== near) {
+          snappedMark = near;
+          vibrateSnap();
+        }
+        return near;
+      }
+      snappedMark = null;
+      var steps = Math.round((raw - MIN) / STEP);
+      return clampRound(MIN + steps * STEP);
+    }
+
+    function vibrateSnap() {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(10);
+        }
+      } catch (e) { /* bỏ qua */ }
+    }
+
+    function onDocumentKeyDown(e) {
+      try {
+        if (!isOpen) return;
+        if (e.key === 'Escape' || e.keyCode === 27) {
+          e.preventDefault();
+          close();
+        }
+      } catch (err) {
+        WN.error('speed', err);
+      }
+    }
+
+    function open() {
+      ensurePanel();
+      isOpen = true;
+      updatePanel();
+      overlayEl.classList.add('wnfix-speed-open');
+      scrollActiveChipIntoView();
+    }
+
+    function close() {
+      if (activeHold) activeHold.stop(true);
+      if (dragging) {
+        dragging = false;
+        dragPointerId = null;
+        snappedMark = null;
+        apply(dragValue, true);
+      }
+      isOpen = false;
+      if (overlayEl) overlayEl.classList.remove('wnfix-speed-open');
+    }
+
+    function updatePanel() {
+      if (!panelEl) return;
+      bigEl.textContent = formatBig(current);
+      updateRemaining();
+
+      var pct = ((current - MIN) / (MAX - MIN)) * 100;
+      if (pct < 0) pct = 0;
+      if (pct > 100) pct = 100;
+      fillEl.style.width = pct + '%';
+      thumbEl.style.left = pct + '%';
+      sliderEl.setAttribute('aria-valuenow', String(current));
+
+      var atMin = current <= MIN + 0.001;
+      var atMax = current >= MAX - 0.001;
+      minusBtn.classList.toggle('wnfix-speed-step-limit', atMin);
+      minusBtn.setAttribute('aria-disabled', atMin ? 'true' : 'false');
+      plusBtn.classList.toggle('wnfix-speed-step-limit', atMax);
+      plusBtn.setAttribute('aria-disabled', atMax ? 'true' : 'false');
+
+      for (var i = 0; i < chipItems.length; i++) {
+        var item = chipItems[i];
+        var on = Math.abs(item.v - current) < 0.001;
+        item.el.classList.toggle('wnfix-speed-chip-active', on);
+        item.el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+
+    function updateRemaining() {
+      if (!remEl) return;
+      var a = WN.audio();
+      if (!WN.isLoaded() || !a) {
+        remEl.style.display = 'none';
+        return;
+      }
+      var remSec = Math.max(0, a.duration - (a.currentTime || 0)) / current;
+      if (!isFinite(remSec)) {
+        remEl.style.display = 'none';
+        return;
+      }
+      var txt = remSec < 60
+        ? 'Còn < 1 phút ở ' + formatBig(current)
+        : 'Còn ~' + Math.round(remSec / 60) + ' phút ở ' + formatBig(current);
+      remEl.textContent = txt;
+      remEl.style.display = '';
+    }
+
+    function scrollActiveChipIntoView() {
+      if (!chipsWrapEl) return;
+      for (var i = 0; i < chipItems.length; i++) {
+        if (Math.abs(chipItems[i].v - current) < 0.001) {
+          var wrap = chipItems[i].wrap;
+          var target = wrap.offsetLeft - (chipsWrapEl.clientWidth - wrap.offsetWidth) / 2;
+          chipsWrapEl.scrollLeft = Math.max(0, target);
+          return;
+        }
+      }
+    }
+
+    function installCss() {
+      WN.css(
+        'speed',
+        '.wnfix-speed-hidden{display:none!important}' +
+        '.wnfix-speed-btn{' +
+          'display:inline-flex;align-items:center;justify-content:center;' +
+          'min-width:44px;min-height:44px;padding:0 12px;border-radius:8px;' +
+          'border:1px solid rgba(255,255,255,0.2);background:#212121;color:#ffffff;' +
+          'font-size:14px;font-weight:600;line-height:1;cursor:pointer;' +
+          'font-variant-numeric:tabular-nums;box-sizing:border-box;' +
+          '-webkit-tap-highlight-color:transparent' +
+        '}' +
+        '.wnfix-speed-btn:active{background:#333333}' +
+        '.wnfix-speed-overlay{' +
+          'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483100;' +
+          'display:none;align-items:flex-end;justify-content:center;' +
+          'background:rgba(0,0,0,0.45);overscroll-behavior:contain;touch-action:none' +
+        '}' +
+        '.wnfix-speed-overlay.wnfix-speed-open{display:flex}' +
+        '.wnfix-speed-panel{' +
+          'width:100%;max-width:520px;box-sizing:border-box;' +
+          'background:#212121;color:#ffffff;border-radius:16px 16px 0 0;' +
+          'padding:16px 16px calc(16px + env(safe-area-inset-bottom));' +
+          'box-shadow:0 -4px 24px rgba(0,0,0,0.45);' +
+          'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
+          'touch-action:none' +
+        '}' +
+        '.wnfix-speed-big{' +
+          'font-size:30px;font-weight:700;line-height:1.2;text-align:center;' +
+          'color:#ffffff;font-variant-numeric:tabular-nums' +
+        '}' +
+        '.wnfix-speed-rem{' +
+          'font-size:13px;line-height:1.4;text-align:center;margin-top:4px;' +
+          'color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums' +
+        '}' +
+        '.wnfix-speed-row{display:flex;align-items:center;margin-top:16px}' +
+        '.wnfix-speed-step{' +
+          'width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0;' +
+          'border-radius:50%;border:none;padding:0;margin:0;' +
+          'background:rgba(255,255,255,0.12);color:#ffffff;' +
+          'font-size:24px;line-height:1;font-weight:400;cursor:pointer;' +
+          'display:inline-flex;align-items:center;justify-content:center;' +
+          'user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent' +
+        '}' +
+        '.wnfix-speed-step:active{background:rgba(255,255,255,0.24)}' +
+        '.wnfix-speed-step-limit{opacity:0.4}' +
+        '.wnfix-speed-slider{' +
+          'flex:1;height:44px;margin:0 14px;position:relative;' +
+          'display:flex;align-items:center;cursor:pointer;' +
+          'touch-action:none;user-select:none;-webkit-user-select:none' +
+        '}' +
+        '.wnfix-speed-track{' +
+          'width:100%;height:4px;border-radius:2px;position:relative;' +
+          'background:rgba(255,255,255,0.25);pointer-events:none' +
+        '}' +
+        '.wnfix-speed-fill{' +
+          'position:absolute;left:0;top:0;height:4px;border-radius:2px;' +
+          'background:#ffffff;pointer-events:none' +
+        '}' +
+        '.wnfix-speed-thumb{' +
+          'position:absolute;top:50%;width:20px;height:20px;border-radius:50%;' +
+          'background:#ffffff;transform:translate(-50%,-50%);' +
+          'box-shadow:0 1px 4px rgba(0,0,0,0.45);pointer-events:none' +
+        '}' +
+        '.wnfix-speed-chips{' +
+          'position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:8px;' +
+          'margin-top:16px;padding-bottom:2px;overflow-x:auto;' +
+          'scrollbar-width:none;-ms-overflow-style:none;' +
+          'touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch' +
+        '}' +
+        '.wnfix-speed-chips::-webkit-scrollbar{display:none}' +
+        '.wnfix-speed-chip-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0}' +
+        '.wnfix-speed-chip{' +
+          'min-width:58px;min-height:44px;padding:0 14px;border-radius:22px;border:none;' +
+          'background:rgba(255,255,255,0.12);color:#ffffff;' +
+          'font-size:15px;font-weight:500;line-height:1;cursor:pointer;' +
+          'display:inline-flex;align-items:center;justify-content:center;' +
+          'font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent' +
+        '}' +
+        '.wnfix-speed-chip:active{background:rgba(255,255,255,0.24)}' +
+        '.wnfix-speed-chip.wnfix-speed-chip-active{background:#ffffff;color:#111111;font-weight:600}' +
+        '.wnfix-speed-normal{' +
+          'font-size:11px;line-height:1.2;margin-top:4px;text-align:center;' +
+          'color:rgba(255,255,255,0.6);white-space:nowrap' +
+        '}'
+      );
+    }
   });
 
   /* ---------- src/recover.js ---------- */
   /*
-   * recover.js: (chưa viết, xem .agy/specs/recover.md)
+   * recover.js: tự phục hồi khi audio bị đứng và nghe lại từ đầu câu sau khi dừng lâu.
+   *
+   * Phần A (recover.enabled): theo dõi currentTime mỗi giây khi đang phát; quá stallSeconds giây
+   * không chạy tiếp hoặc thẻ audio báo lỗi thì kiểm token (lấy token mới nếu hỏng), nạp lại stream,
+   * tua lại đúng giây cũ rồi phát tiếp. Thử tối đa 3 lần (cách nhau 10s, 20s, 40s), hết thì báo
+   * người dùng; phát ổn định liên tục 30 giây thì đặt lại bộ đếm.
+   *
+   * Phần B (recover.rewind): khi dừng quá rewindAfterSeconds giây rồi bấm phát lại thì lùi về đầu
+   * dòng đang đọc (nếu đang ở sâu hơn 0.3 giây trong dòng) để khỏi mất đầu câu.
    */
   WN.define('recover', function (WN) {
-    return {};
-  });
+    var CHECK_INTERVAL_MS = 1000;
+    var PROGRESS_EPS = 0.05;
+    var DEFAULT_STALL_SECONDS = 10;
+    var DEFAULT_REWIND_AFTER_SECONDS = 5;
+    var REWIND_THRESHOLD_SEC = 0.3;
+    var REWIND_OFFSET_SEC = 0.01;
+    var MAX_ATTEMPTS = 3;
+    var BACKOFF_MS = [10000, 20000, 40000];
+    var RESET_NORMAL_MS = 30000;
+    var FETCH_TIMEOUT_MS = 15000;
+    var OWN_PLAY_GUARD_MS = 500;
+
+    var audio = WN.audio();
+    var stallEnabled = WN.setting('recover.enabled') !== false;
+    var rewindEnabled = WN.setting('recover.rewind') !== false;
+
+    var attempts = 0;
+    var recovering = false;
+    var recoverPromise = null;
+    var gaveUp = false;
+    var pendingRetry = false;
+    var nextRetryAt = 0;
+    var savedTime = 0;
+    var lastTime = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
+    var lastProgressAt = Date.now();
+    var normalSince = 0;
+    var pausedAt = 0;
+    var chapterGen = 0;
+    var ownPlay = false;
+    var ownPlayTimer = 0;
+
+    if (stallEnabled) {
+      setInterval(onTick, CHECK_INTERVAL_MS);
+      audio.addEventListener('error', onAudioError);
+    }
+
+    // Luôn nghe play/pause/chapterchange để đồng bộ trạng thái cho phần A và/hoặc phần B.
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+
+    if (rewindEnabled) {
+      audio.addEventListener('emptied', onEmptied);
+      audio.addEventListener('ended', onEnded);
+      WN.on('userseek', function () {
+        pausedAt = 0;
+      });
+    }
+
+    WN.on('chapterchange', onChapterChange);
+
+    return {
+      state: getState,
+      recoverNow: recoverNow
+    };
+
+    function getStallSeconds() {
+      var v = WN.setting('recover.stallSeconds');
+      return typeof v === 'number' && isFinite(v) && v > 0 ? v : DEFAULT_STALL_SECONDS;
+    }
+
+    function getRewindAfterSeconds() {
+      var v = WN.setting('recover.rewindAfterSeconds');
+      return typeof v === 'number' && isFinite(v) && v > 0 ? v : DEFAULT_REWIND_AFTER_SECONDS;
+    }
+
+    function isAutonextBusy() {
+      var an = WN.modules && WN.modules.autonext;
+      if (!an || typeof an.state !== 'function') return false;
+      try {
+        var st = an.state();
+        return !!(st && st.busy);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isPlaying() {
+      return !!(
+        WN.isLoaded() &&
+        audio &&
+        !audio.paused &&
+        !audio.ended &&
+        !WN.isLoading() &&
+        !isAutonextBusy() &&
+        !recovering
+      );
+    }
+
+    function getStalledFor() {
+      if (!stallEnabled || !isPlaying() || !lastProgressAt) return 0;
+      if (Math.abs((audio.currentTime || 0) - lastTime) > PROGRESS_EPS) return 0;
+      return Math.max(0, Math.round((Date.now() - lastProgressAt) / 100) / 10);
+    }
+
+    function getState() {
+      return {
+        stalledFor: getStalledFor(),
+        attempts: attempts,
+        recovering: recovering,
+        pausedAt: pausedAt
+      };
+    }
+
+    function onTick() {
+      try {
+        var now = Date.now();
+        var playing = isPlaying();
+
+        if (playing) {
+          var t = audio.currentTime || 0;
+          if (Math.abs(t - lastTime) > PROGRESS_EPS) {
+            lastTime = t;
+            lastProgressAt = now;
+            pendingRetry = false;
+            if (!normalSince) normalSince = now;
+            if (attempts > 0 && now - normalSince >= RESET_NORMAL_MS) {
+              attempts = 0;
+              nextRetryAt = 0;
+              WN.log('recover', 'phát ổn định 30s, đặt lại bộ đếm thử lại');
+            }
+            return;
+          }
+          // Chỉ xoá mốc phát ổn định khi thật sự chững quá 2 giây để tránh nhiễu nhẹ.
+          if (now - lastProgressAt >= 2000) normalSince = 0;
+
+          if (!gaveUp && now - lastProgressAt >= getStallSeconds() * 1000) {
+            if (attempts >= MAX_ATTEMPTS) {
+              giveUp();
+            } else if (now >= nextRetryAt) {
+              triggerAutoRecover(t, 'stall');
+            }
+          }
+          return;
+        }
+
+        // Không đang phát: đặt lại mốc đo đứng (trừ khi đang chờ lượt thử lại sau lần phục hồi lỗi).
+        lastProgressAt = now;
+        lastTime = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
+        normalSince = 0;
+
+        // Khi lần thử trước thất bại ở bước loadAudio (đã pause/xoá audio), bộ kiểm vẫn thử lại theo lịch.
+        if (pendingRetry && !gaveUp && !recovering && !WN.isLoading() && !isAutonextBusy() && now >= nextRetryAt) {
+          if (attempts >= MAX_ATTEMPTS) {
+            giveUp();
+          } else {
+            var target = WN.isLoaded() && audio.currentTime > 0 ? audio.currentTime : savedTime;
+            triggerAutoRecover(target, 'retry');
+          }
+        }
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onAudioError() {
+      try {
+        if (!stallEnabled || recovering || gaveUp || WN.isLoading() || isAutonextBusy()) return;
+        // Dùng window.loaded phòng trường hợp lỗi media làm readyState tụt về 0 đúng lúc sự kiện nổ.
+        if (!window.loaded || audio.paused || audio.ended) return;
+
+        var t = isFinite(audio.currentTime) && audio.currentTime >= 0 ? audio.currentTime : savedTime;
+        if (attempts >= MAX_ATTEMPTS) {
+          giveUp();
+          return;
+        }
+        if (Date.now() < nextRetryAt) {
+          // Chưa tới mốc giãn cách giữa các lần thử: đánh dấu để bộ kiểm thử lại ngay khi đủ thời gian.
+          savedTime = t;
+          pendingRetry = true;
+          return;
+        }
+        triggerAutoRecover(t, 'error');
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onPause() {
+      try {
+        // Người dùng chủ động dừng trong lúc đang chờ thử lại thì huỷ lịch thử lại để khỏi tự phát lại.
+        if (stallEnabled && pendingRetry && !recovering && !WN.isLoading() && !isAutonextBusy()) {
+          pendingRetry = false;
+        }
+        if (!rewindEnabled) return;
+        if (audio.ended || recovering || WN.isLoading() || isAutonextBusy()) return;
+        pausedAt = Date.now();
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onPlay() {
+      try {
+        if (recovering || ownPlay) {
+          clearOwnPlay();
+          return;
+        }
+
+        if (stallEnabled) {
+          if (gaveUp || pendingRetry) {
+            if (gaveUp) WN.log('recover', 'người dùng phát lại, bật lại tự phục hồi');
+            gaveUp = false;
+            attempts = 0;
+            nextRetryAt = 0;
+            pendingRetry = false;
+          }
+          lastProgressAt = Date.now();
+          lastTime = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
+          normalSince = 0;
+        }
+
+        if (rewindEnabled && pausedAt) {
+          var pausedMs = Date.now() - pausedAt;
+          pausedAt = 0;
+          if (pausedMs > getRewindAfterSeconds() * 1000 && WN.isLoaded()) {
+            var map = WN.map();
+            var i = WN.currentLine();
+            var item = i >= 0 ? map[i] : null;
+            if (item && audio.currentTime - item.start > REWIND_THRESHOLD_SEC) {
+              audio.currentTime = item.start + REWIND_OFFSET_SEC;
+              lastTime = audio.currentTime;
+              lastProgressAt = Date.now();
+              WN.log('recover', 'nghe lại từ đầu dòng ' + i + ' (dừng ' + Math.round(pausedMs / 1000) + 's)');
+            }
+          }
+        }
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onEmptied() {
+      try {
+        pausedAt = 0;
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onEnded() {
+      try {
+        pausedAt = 0;
+      } catch (e) {
+        WN.error('recover', e);
+      }
+    }
+
+    function onChapterChange() {
+      chapterGen++;
+      attempts = 0;
+      gaveUp = false;
+      pendingRetry = false;
+      nextRetryAt = 0;
+      savedTime = 0;
+      lastTime = 0;
+      lastProgressAt = Date.now();
+      normalSince = 0;
+      pausedAt = 0;
+      clearOwnPlay();
+    }
+
+    function triggerAutoRecover(t, reason) {
+      if (recovering || gaveUp) return;
+      if (attempts >= MAX_ATTEMPTS) {
+        giveUp();
+        return;
+      }
+      var gen = chapterGen;
+      attempts++;
+      savedTime = typeof t === 'number' && isFinite(t) && t >= 0 ? t : 0;
+      pendingRetry = false;
+      normalSince = 0;
+      WN.log('recover', 'bắt đầu phục hồi (' + reason + ', lần ' + attempts + '/' + MAX_ATTEMPTS + ') tại ' + formatSec(savedTime));
+
+      doRecover(savedTime).then(function (ok) {
+        if (gen !== chapterGen) return;
+        var delay = BACKOFF_MS[Math.min(attempts - 1, BACKOFF_MS.length - 1)];
+        if (ok) {
+          normalSince = Date.now();
+          nextRetryAt = Date.now() + delay;
+          pendingRetry = false;
+        } else if (attempts >= MAX_ATTEMPTS) {
+          giveUp();
+        } else {
+          nextRetryAt = Date.now() + delay;
+          pendingRetry = true;
+          WN.warn('recover', 'phục hồi thất bại (lần ' + attempts + '/' + MAX_ATTEMPTS + '), sẽ thử lại sau ' + (delay / 1000) + 's');
+        }
+      });
+    }
+
+    function giveUp() {
+      if (gaveUp) return;
+      gaveUp = true;
+      pendingRetry = false;
+      WN.notify('Audio bị đứng, đã thử nạp lại 3 lần không được. Kiểm tra mạng rồi bấm ▶.', 'error');
+    }
+
+    function recoverNow() {
+      var t = audio && isFinite(audio.currentTime) && audio.currentTime >= 0 ? audio.currentTime : 0;
+      return doRecover(t).then(function (ok) {
+        if (ok) {
+          gaveUp = false;
+          pendingRetry = false;
+        }
+        return ok;
+      });
+    }
+
+    function doRecover(t) {
+      if (recovering && recoverPromise) return recoverPromise;
+      var target = typeof t === 'number' && isFinite(t) && t >= 0 ? t : 0;
+      var gen = chapterGen;
+      recovering = true;
+
+      var p = ensureToken(gen).then(function () {
+        if (gen !== chapterGen) throw new Error('chapterchange');
+        window.loaded = false;
+        return WN.ensureLoaded();
+      }).then(function () {
+        if (gen !== chapterGen) throw new Error('chapterchange');
+        WN.seek(target);
+        ownPlay = true;
+        if (ownPlayTimer) {
+          clearTimeout(ownPlayTimer);
+          ownPlayTimer = 0;
+        }
+        return WN.play();
+      }).then(function (ok) {
+        if (gen !== chapterGen) {
+          clearOwnPlay();
+          return false;
+        }
+        if (!ok) {
+          clearOwnPlay();
+          WN.warn('recover', 'không phát lại được sau khi nạp stream');
+          return false;
+        }
+        // Nếu sự kiện play đến trễ sau khi promise của WN.play() đã xong, giữ cờ thêm một nhịp ngắn.
+        if (ownPlay) armOwnPlayTimer();
+        lastTime = audio && isFinite(audio.currentTime) ? audio.currentTime : target;
+        lastProgressAt = Date.now();
+        WN.log('recover', 'đã phục hồi tại ' + formatSec(target));
+        return true;
+      }, function (err) {
+        clearOwnPlay();
+        if (err && err.message === 'chapterchange') return false;
+        WN.warn('recover', 'phục hồi lỗi', err);
+        return false;
+      }).then(function (ok) {
+        recovering = false;
+        recoverPromise = null;
+        return ok;
+      });
+
+      recoverPromise = p;
+      return p;
+    }
+
+    function ensureToken(gen) {
+      return checkToken().then(function (ok) {
+        if (gen !== chapterGen) throw new Error('chapterchange');
+        if (ok) return;
+        WN.log('recover', 'token không dùng được, đang lấy token mới');
+        return withTimeout(WN.fetchChapter(location.href), FETCH_TIMEOUT_MS).then(function (ch) {
+          if (gen !== chapterGen) throw new Error('chapterchange');
+          if (!ch || !ch.token) throw new Error('notoken');
+          audio.setAttribute('data-token', ch.token);
+          WN.log('recover', 'đã cập nhật token mới');
+        });
+      });
+    }
+
+    function checkToken() {
+      if (!WN.hasToken() || typeof window.getAudioUrl !== 'function') {
+        return Promise.resolve(false);
+      }
+      var url;
+      try {
+        url = window.getAudioUrl();
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+      if (!url) return Promise.resolve(false);
+
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var opts = { cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+
+      var p = fetch(url, opts).then(function (res) {
+        if (res.status !== 200) return false;
+        return res.text().then(function (text) {
+          return typeof text === 'string' && text.indexOf('#EXTM3U') !== -1;
+        });
+      });
+      return withTimeout(p, FETCH_TIMEOUT_MS, ctrl).catch(function () {
+        return false;
+      });
+    }
+
+    function withTimeout(promise, ms, ctrl) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () {
+          if (done) return;
+          done = true;
+          if (ctrl) {
+            try { ctrl.abort(); } catch (e) { /* bỏ qua */ }
+          }
+          reject(new Error('timeout'));
+        }, ms);
+        promise.then(function (val) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(val);
+        }, function (err) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          reject(err);
+        });
+      });
+    }
+
+    function armOwnPlayTimer() {
+      if (ownPlayTimer) clearTimeout(ownPlayTimer);
+      ownPlayTimer = setTimeout(function () {
+        ownPlay = false;
+        ownPlayTimer = 0;
+      }, OWN_PLAY_GUARD_MS);
+    }
+
+    function clearOwnPlay() {
+      ownPlay = false;
+      if (ownPlayTimer) {
+        clearTimeout(ownPlayTimer);
+        ownPlayTimer = 0;
+      }
+    }
+
+    function formatSec(t) {
+      return (Math.round(t * 10) / 10) + 's';
+    }
+  }, { gate: ['recover.enabled', 'recover.rewind'] });
 
   /* ---------- src/tap-to-listen.js ---------- */
   /*
@@ -1336,18 +2906,509 @@
 
   /* ---------- src/resume.js ---------- */
   /*
-   * resume.js: (chưa viết, xem .agy/specs/resume.md)
+   * resume.js: nhớ vị trí đang nghe (chương, giây, dòng) theo từng truyện trong localStorage.
+   *
+   * Khi mở lại đúng chương đang nghe dở, cuộn tới dòng đã nhớ, đánh dấu dòng đó và chờ người dùng
+   * bấm Phát (không tự gọi play()). Khi audio nạp xong lần đầu thì tua tới vị trí đã nhớ (hoặc đầu
+   * dòng đó nếu bật recover.rewind). Dữ liệu dùng chung với app Android (danh sách "Đang nghe") nên
+   * giữ cố định khoá và cấu trúc trong localStorage['wnfix.resume'].
    */
   WN.define('resume', function (WN) {
-    return {};
+    var STORAGE_KEY = 'wnfix.resume';
+    var SCHEMA_VERSION = 1;
+    var MAX_STORIES = 200;
+    var SAVE_INTERVAL_MS = 5000;
+    var MIN_RESTORE_SEC = 2;
+    var SCROLL_DELAY_MS = 300;
+
+    var audio = WN.audio();
+    var pending = null;
+    var markedEl = null;
+    var scrollTimer = 0;
+    var applyTimer = 0;
+    var lastSaveAt = 0;
+
+    WN.css(
+      'resume',
+      '#chapter-c .wnfix-resume-mark{border-left:3px solid #ffc107;padding-left:6px}'
+    );
+
+    if (audio) {
+      audio.addEventListener('timeupdate', onTimeUpdate);
+      audio.addEventListener('pause', onPause);
+      audio.addEventListener('ended', onEnded);
+      audio.addEventListener('loadedmetadata', onMediaReady);
+      audio.addEventListener('durationchange', onMediaReady);
+    }
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    WN.on('streamready', onMediaReady);
+    WN.on('userseek', onUserSeek);
+    WN.on('chapterchange', onChapterChange);
+
+    initRestore();
+
+    return {
+      data: readData,
+      pending: function () { return pending; },
+      saveNow: saveNow
+    };
+
+    /* ================= ĐỌC / GHI DỮ LIỆU ================= */
+
+    function readData() {
+      var raw = WN.store.get(STORAGE_KEY, null);
+      if (
+        !raw ||
+        typeof raw !== 'object' ||
+        Array.isArray(raw) ||
+        raw.v !== SCHEMA_VERSION ||
+        !raw.stories ||
+        typeof raw.stories !== 'object' ||
+        Array.isArray(raw.stories)
+      ) {
+        return { v: SCHEMA_VERSION, stories: {} };
+      }
+      return raw;
+    }
+
+    function storyKey(ch) {
+      if (!ch) return null;
+      if (typeof ch.storyId === 'number' && isFinite(ch.storyId)) return String(ch.storyId);
+      if (typeof ch.slug === 'string' && ch.slug) return ch.slug;
+      return null;
+    }
+
+    function pruneStories(stories) {
+      var keys = Object.keys(stories);
+      if (keys.length <= MAX_STORIES) return;
+      keys.sort(function (a, b) {
+        var ta = stories[a] && typeof stories[a].at === 'number' ? stories[a].at : 0;
+        var tb = stories[b] && typeof stories[b].at === 'number' ? stories[b].at : 0;
+        return ta - tb;
+      });
+      var excess = keys.length - MAX_STORIES;
+      for (var i = 0; i < excess; i++) {
+        delete stories[keys[i]];
+      }
+    }
+
+    function saveRecord(ch, time, line, lines) {
+      var key = storyKey(ch);
+      if (!key) return false;
+      var data = readData();
+      var t = typeof time === 'number' && isFinite(time) && time > 0 ? Math.round(time * 10) / 10 : 0;
+      var l = typeof line === 'number' && isFinite(line) && line >= 0 ? Math.floor(line) : 0;
+      var n = typeof lines === 'number' && isFinite(lines) && lines >= 0 ? Math.floor(lines) : 0;
+      data.stories[key] = {
+        storyId: ch.storyId,
+        slug: ch.slug || '',
+        story: ch.story || '',
+        chapter: ch.number,
+        chapId: ch.chapId,
+        title: ch.title || '',
+        url: ch.url || location.href,
+        time: t,
+        line: l,
+        lines: n,
+        cover: ch.cover || '',
+        at: Date.now()
+      };
+      pruneStories(data.stories);
+      var ok = WN.store.set(STORAGE_KEY, data);
+      if (ok) lastSaveAt = Date.now();
+      return ok;
+    }
+
+    // Ghi vị trí hiện tại ngay lập tức. Bỏ qua khi đang chờ khôi phục để không ghi đè bằng giây 0.
+    function saveNow() {
+      if (pending || !audio || !WN.isLoaded()) return false;
+      var t = audio.ended && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : audio.currentTime;
+      if (!(t > 0)) return false;
+      var line = WN.lineAt(t);
+      return saveRecord(WN.chapter(), t, line >= 0 ? line : 0, WN.lineCount());
+    }
+
+    /* ================= SỰ KIỆN GHI ================= */
+
+    function onTimeUpdate() {
+      try {
+        if (pending || !audio || !WN.isLoaded()) return;
+        if (audio.paused || audio.ended) return;
+        if (!(audio.currentTime > 0)) return;
+        if (Date.now() - lastSaveAt < SAVE_INTERVAL_MS) return;
+        saveNow();
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function onPause() {
+      try {
+        // Trước khi phát 'ended', trình duyệt phát 'pause' với audio.ended === true; để onEnded xử lý.
+        if (!audio || audio.ended) return;
+        saveNow();
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function onEnded() {
+      try {
+        if (pending || !audio) return;
+        var dur = audio.duration;
+        if (!isFinite(dur) || !(dur > 0)) return;
+        var line = WN.lineAt(dur);
+        saveRecord(WN.chapter(), dur, line >= 0 ? line : 0, WN.lineCount());
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function onPageHide() {
+      try {
+        saveNow();
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function onVisibilityChange() {
+      try {
+        if (document.visibilityState === 'hidden') saveNow();
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function onChapterChange(ch) {
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+        scrollTimer = 0;
+      }
+      if (pending) {
+        WN.log('resume', 'huỷ khôi phục vì chuyển chương');
+        clearPending(true);
+      }
+      var info = ch && typeof ch === 'object' && (ch.storyId != null || ch.slug) ? ch : WN.chapter();
+      saveRecord(info, 0, 0, 0);
+      WN.log('resume', 'đổi chương', info.chapId || info.url);
+    }
+
+    /* ================= KHÔI PHỤC ================= */
+
+    function pathnameOf(url) {
+      if (!url || typeof url !== 'string') return '';
+      try {
+        var p = new URL(url, location.href).pathname;
+        return p.replace(/\/+$/, '') || '/';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function isSameChapter(rec, ch) {
+      if (!rec || !ch) return false;
+      if (rec.chapId != null && ch.chapId != null) return rec.chapId === ch.chapId;
+      var p1 = pathnameOf(rec.url);
+      var p2 = pathnameOf(ch.url);
+      return !!(p1 && p2 && p1 === p2);
+    }
+
+    function initRestore() {
+      var ch = WN.chapter();
+      var key = storyKey(ch);
+      if (!key) return;
+      var data = readData();
+      var rec = data.stories[key];
+      if (!rec || typeof rec !== 'object') return;
+      if (!isSameChapter(rec, ch)) return;
+      if (typeof rec.time !== 'number' || !isFinite(rec.time) || !(rec.time > MIN_RESTORE_SEC)) return;
+
+      pending = rec;
+
+      var lines = WN.lines();
+      var n = lines.length;
+      if (n > 0) {
+        var recLine = typeof rec.line === 'number' && isFinite(rec.line) && rec.line >= 0 ? Math.floor(rec.line) : 0;
+        var i = Math.min(recLine, n - 1);
+        markedEl = lines[i];
+        if (markedEl) markedEl.classList.add('wnfix-resume-mark');
+
+        // Trễ 300 ms để bố cục trang ổn định trước khi cuộn.
+        scrollTimer = setTimeout(function () {
+          scrollTimer = 0;
+          try {
+            WN.scrollToLine(i, false);
+          } catch (e) {
+            WN.error('resume', e);
+          }
+        }, SCROLL_DELAY_MS);
+
+        WN.notify('Đang nghe dở ở dòng ' + (i + 1) + '/' + n + '. Bấm ▶ để nghe tiếp.', 'success');
+        WN.log('resume', 'chờ khôi phục dòng', i, 'giây', rec.time);
+      } else {
+        WN.log('resume', 'chờ khôi phục giây', rec.time);
+      }
+
+      // Trường hợp trang tự phát (bật "Auto play & next") và audio đã nạp sẵn lúc init.
+      if (WN.isLoaded()) applyPending();
+    }
+
+    function onMediaReady() {
+      try {
+        if (!pending) return;
+        if (applyTimer) return;
+        // Để handler loadedmetadata của trang (dựng lại map thật) chạy xong trước khi tua.
+        applyTimer = setTimeout(function () {
+          applyTimer = 0;
+          try {
+            applyPending();
+          } catch (e) {
+            WN.error('resume', e);
+          }
+        }, 0);
+      } catch (e) {
+        WN.error('resume', e);
+      }
+    }
+
+    function applyPending() {
+      if (!pending || !audio || !WN.isLoaded()) return;
+      var rec = pending;
+      var dur = audio.duration;
+      var target = rec.time;
+
+      if (WN.setting('recover.rewind') === true) {
+        var map = WN.map();
+        if (map.length) {
+          var idx = WN.lineAt(rec.time, map);
+          if (idx >= 0 && map[idx] && isFinite(map[idx].start)) {
+            target = map[idx].start + 0.01;
+          }
+        }
+      }
+
+      var skipped = !(isFinite(dur) && rec.time <= dur - 1 && target <= dur - 1);
+      if (!skipped) {
+        var ok = WN.seek(target);
+        WN.log('resume', 'tua khôi phục tới', Math.round(target * 10) / 10, 's', ok ? '' : '(không tua được)');
+      } else {
+        WN.log('resume', 'bỏ qua khôi phục vì quá gần cuối chương', target, dur);
+      }
+
+      clearPending(skipped);
+    }
+
+    function onUserSeek() {
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+        scrollTimer = 0;
+      }
+      if (!pending) return;
+      WN.log('resume', 'huỷ khôi phục vì người dùng chọn dòng khác');
+      clearPending(true);
+    }
+
+    function clearPending(cancelScroll) {
+      pending = null;
+      if (applyTimer) {
+        clearTimeout(applyTimer);
+        applyTimer = 0;
+      }
+      if (cancelScroll && scrollTimer) {
+        clearTimeout(scrollTimer);
+        scrollTimer = 0;
+      }
+      clearMark();
+    }
+
+    function clearMark() {
+      if (markedEl) {
+        markedEl.classList.remove('wnfix-resume-mark');
+        markedEl = null;
+      }
+      var content = WN.content();
+      if (!content) return;
+      var marks = content.querySelectorAll('.wnfix-resume-mark');
+      for (var i = 0; i < marks.length; i++) {
+        marks[i].classList.remove('wnfix-resume-mark');
+      }
+    }
   });
 
   /* ---------- src/mediasession.js ---------- */
   /*
-   * mediasession.js: (chưa viết, xem .agy/specs/mediasession.md)
+   * mediasession.js: điều khiển phát trên màn hình khoá và thông báo của trình duyệt (Media Session API).
+   *
+   * Khi nghe bằng Firefox/Chrome trên điện thoại (không có app Nghe Truyện), màn hình khoá và thông báo
+   * hiện tên chương, "Dòng x/y · tên truyện" và ảnh bìa, với nút Phát/Dừng, Chương trước, Chương sau
+   * (không có thanh tua). Chuyển chương đi qua WN.go() để chuyển liền mạch và phát tiếp khi tắt màn hình.
    */
   WN.define('mediasession', function (WN) {
-    return {};
+    // Trong app Nghe Truyện thì app tự làm màn hình khoá và thông báo.
+    if (WN.app) return {};
+    var ms = typeof navigator !== 'undefined' && navigator.mediaSession;
+    if (!ms || typeof window.MediaMetadata !== 'function') return {};
+
+    var audio = WN.audio();
+    var lastArtist = null;
+
+    var handlers = {
+      play: function () {
+        try {
+          WN.log('mediasession', 'play');
+          return WN.play();
+        } catch (e) {
+          WN.error('mediasession', e);
+        }
+      },
+      pause: function () {
+        try {
+          WN.log('mediasession', 'pause');
+          WN.pause();
+        } catch (e) {
+          WN.error('mediasession', e);
+        }
+      },
+      stop: function () {
+        try {
+          WN.log('mediasession', 'stop');
+          WN.pause();
+        } catch (e) {
+          WN.error('mediasession', e);
+        }
+      },
+      previoustrack: function () {
+        try {
+          WN.log('mediasession', 'previoustrack');
+          return WN.go('prev', { autoplay: true });
+        } catch (e) {
+          WN.error('mediasession', e);
+        }
+      },
+      nexttrack: function () {
+        try {
+          WN.log('mediasession', 'nexttrack');
+          return WN.go('next', { autoplay: true });
+        } catch (e) {
+          WN.error('mediasession', e);
+        }
+      }
+    };
+
+    bindAction('play', handlers.play);
+    bindAction('pause', handlers.pause);
+    bindAction('stop', handlers.stop);
+    bindAction('previoustrack', handlers.previoustrack);
+    bindAction('nexttrack', handlers.nexttrack);
+    // Tắt thanh tua trên màn hình khoá theo thiết kế.
+    bindAction('seekto', null);
+    bindAction('seekbackward', null);
+    bindAction('seekforward', null);
+
+    WN.on('line', function () { update(true); });
+    WN.on('mapbuilt', function () { update(false); });
+    WN.on('chapterchange', function () { update(false); });
+
+    if (audio) {
+      audio.addEventListener('play', onPlay);
+      audio.addEventListener('playing', onPlaying);
+      audio.addEventListener('pause', onPaused);
+      audio.addEventListener('ended', onPaused);
+    }
+
+    update(false);
+    if (audio && !audio.paused && !audio.ended) {
+      setPlaybackState('playing');
+    }
+
+    return {
+      update: function () { update(false); },
+      handlers: handlers
+    };
+
+    function bindAction(action, fn) {
+      if (typeof ms.setActionHandler !== 'function') return;
+      try {
+        ms.setActionHandler(action, fn);
+      } catch (e) {
+        // Trình duyệt không hỗ trợ action này sẽ ném lỗi, bỏ qua.
+      }
+    }
+
+    function setPlaybackState(state) {
+      try {
+        ms.playbackState = state;
+      } catch (e) {
+        WN.error('mediasession', e);
+      }
+    }
+
+    function artworkType(url) {
+      var clean = String(url || '').split(/[?#]/)[0].toLowerCase();
+      if (/\.webp$/.test(clean)) return 'image/webp';
+      if (/\.png$/.test(clean)) return 'image/png';
+      return 'image/jpeg';
+    }
+
+    function update(onlyIfArtistChanged) {
+      try {
+        var c = WN.chapter();
+        var title = c.title || document.title || '';
+        var story = c.story || '';
+        var n = WN.lineCount();
+        var i = WN.isLoaded() ? WN.currentLine() : -1;
+        // Firefox Android chỉ hiện title và artist nên đặt "Dòng x/y" ở đầu artist.
+        var artist = (n > 0 && i >= 0)
+          ? ('Dòng ' + (i + 1) + '/' + n + (story ? ' · ' + story : ''))
+          : story;
+
+        if (onlyIfArtistChanged && artist === lastArtist) return;
+        lastArtist = artist;
+
+        var cover = c.cover ? String(c.cover).trim() : '';
+        var artwork = cover
+          ? [{ src: cover, sizes: '512x512', type: artworkType(cover) }]
+          : [];
+
+        ms.metadata = new window.MediaMetadata({
+          title: title,
+          artist: artist,
+          album: story,
+          artwork: artwork
+        });
+      } catch (e) {
+        WN.error('mediasession', e);
+      }
+    }
+
+    function onPlay() {
+      try {
+        setPlaybackState('playing');
+        // Một số trình duyệt bỏ metadata khi phần tử media được nạp lại.
+        update(false);
+      } catch (e) {
+        WN.error('mediasession', e);
+      }
+    }
+
+    function onPlaying() {
+      try {
+        setPlaybackState('playing');
+      } catch (e) {
+        WN.error('mediasession', e);
+      }
+    }
+
+    function onPaused() {
+      try {
+        setPlaybackState('paused');
+      } catch (e) {
+        WN.error('mediasession', e);
+      }
+    }
   });
 
   WN.start();

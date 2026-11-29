@@ -10,8 +10,8 @@
       "description": "Sửa trình phát audio của webnovel.vn: chuyển chương liền mạch, tô sáng đúng dòng, tự cuộn, chạm dòng để nghe, menu tốc độ, nhớ vị trí, điều khiển trên màn hình khoá.",
       "path": "scripts/webnovel-audio.user.js",
       "url": "https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-audio.user.js",
-      "sha256": "bdce654399144da64dc1ab7117828237fef277cb598c83a6115ea6d7e5cb5b6e",
-      "size": 53661,
+      "sha256": "bd52c382d61a1150d4271a99f78b36eee17262ba28a838bd55fd6bce9c698c5e",
+      "size": 120968,
       "minApp": 1,
       "settings": {
         "schema": 1,
@@ -22,7 +22,7 @@
             "type": "bool",
             "default": true,
             "label": "Chuyển chương liền mạch",
-            "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Tự chuyển chương\" của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."
+            "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."
           },
           {
             "key": "highlight.enabled",

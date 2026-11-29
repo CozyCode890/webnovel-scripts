@@ -7,7 +7,7 @@
       "type": "bool",
       "default": true,
       "label": "Chuyển chương liền mạch",
-      "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Tự chuyển chương\" của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."
+      "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."
     },
     {
       "key": "highlight.enabled",

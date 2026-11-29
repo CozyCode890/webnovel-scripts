@@ -1,0 +1,77 @@
+{
+  "files": {
+    "https://cdn.webnovel.vn/assets/js/chapter.js": {
+      "query": "v=1.61",
+      "sha256": "65c945711746371069eb656f25b67e24a08b6cd65b73164bb6e38a1ee14a2fc9",
+      "size": 217972
+    },
+    "https://cdn.webnovel.vn/assets/js/comments.js": {
+      "query": "v=1.13",
+      "sha256": "5092ae3cc73acd717a690af8b832ed890e8d81999cb68aba31f8e3f6d47da2be",
+      "size": 12242
+    },
+    "https://cdn.webnovel.vn/assets/js/lazy.js": {
+      "query": "v=1.2",
+      "sha256": "1bf14e3f4833aad793434d7609862c3ec07958ee502aafd794d6ef5d5d35a0b8",
+      "size": 1624
+    },
+    "https://cdn.webnovel.vn/assets/js/main.js": {
+      "query": "v=2.36",
+      "sha256": "6927b6c70ab566d22408826d0a8a5dc74299480e61e0a87612e20f58c216ee8d",
+      "size": 90775
+    },
+    "https://cdn.webnovel.vn/assets/js/mbapp.js": {
+      "query": "v=1.20",
+      "sha256": "6620484bcb3d5029087d8ac1d9802251fa1ff753ad823665dae452d34f7a492d",
+      "size": 6281
+    },
+    "https://cdn.webnovel.vn/assets/js/paging.js": {
+      "query": "v=2.0",
+      "sha256": "2e4b8d96be9d2a2769e5b6f3ea11d9ff79a01f92e36d3f3c4e2e326ae749d85e",
+      "size": 5522
+    },
+    "https://cdn.webnovel.vn/assets/js/popup-manager.js": {
+      "query": "v=1.57",
+      "sha256": "c025d5e79e1a1ad1451f4da95c5fd851aa7e63699b8ed207036d827d1b184ae1",
+      "size": 73311
+    },
+    "https://cdn.webnovel.vn/assets/js/reader-tool.js": {
+      "query": "v=1.16",
+      "sha256": "4355ad080a9e0957ac03df53924bd903431c7a8fe3aad5ddefc56f405c9472de",
+      "size": 7149
+    },
+    "https://cdn.webnovel.vn/assets/js/reading-list.js": {
+      "query": "v=1.2",
+      "sha256": "42c809f86548f9fc5f52b63bdb9a549a4bf7437b204181c13105c6fa73196776",
+      "size": 1142
+    },
+    "https://cdn.webnovel.vn/assets/js/tts.js": {
+      "query": "v=2.51795970494",
+      "sha256": "1a8c6d7741f264efd490b42bfcfb41b27892ccd169bc536d9b3da7e40a9548db",
+      "size": 564065
+    },
+    "https://cdn.webnovel.vn/js/jquery-3.7.1.min.js": {
+      "query": "",
+      "sha256": "3e7501d15c3630e791c8b20392eb9dee31a9f65ce3efdde76cef5c710141ab24",
+      "size": 87532
+    }
+  },
+  "schema": 1,
+  "signature": {
+    "breadcrumb": true,
+    "chapter-c": true,
+    "og-image": true,
+    "reader__actions": true,
+    "reader__chapter": true,
+    "rel-next": true,
+    "rel-prev": true,
+    "tts-js": true,
+    "var-chap_id": true,
+    "var-cnumber": true,
+    "var-slug": true,
+    "var-sname": true,
+    "var-story_id": true,
+    "word-count-container": true
+  },
+  "url": "https://webnovel.vn/luan-hoi-nhac-vien/chuong-1/"
+}

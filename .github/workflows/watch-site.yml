@@ -1,0 +1,46 @@
+name: Theo dõi webnovel.vn
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: watch-site
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - id: check
+        name: Kiểm tra webnovel.vn
+        run: python tools/watch_site.py --report "$RUNNER_TEMP/report.md" --github-output
+
+      - name: Tạo issue khi có thay đổi
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_TITLE: ${{ steps.check.outputs.title }}
+        run: gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/report.md"
+
+      - name: Cập nhật watch/state.json
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add watch/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "watch: cập nhật mã băm webnovel.vn"
+          git push
