@@ -16,7 +16,19 @@ Userscript giúp sửa trình phát audio của trang webnovel.vn để nghe tru
 
 > Lưu ý: Bạn cần có tài khoản hội viên của webnovel.vn để nghe audio. Script không lách giới hạn hội viên và không tự mua chương VIP.
 
+### Script đi kèm: Mở khoá chương 0 Xu (`scripts/webnovel-free-open.user.js`)
+
+Ngoài `webnovel-audio.user.js`, repo còn cung cấp userscript độc lập **`webnovel-free-open.user.js`**:
+
+- **Tự động bấm mở khoá chương miễn phí 0 Xu**: Khi mở chương bị khoá có nút mở khoá miễn phí (`0 Xu`), script tự bấm mở khoá mà **không bật** công tắc tự mua chương của trang.
+- **Không bao giờ mua chương VIP có phí**: Nếu chương yêu cầu trả phí (xu > 0) hoặc cần đăng nhập, script bỏ qua hoàn toàn.
+- **Chạy độc lập hoặc song song với `webnovel-audio.user.js`**:
+  - Khi mở trực tiếp chương 0 Xu, `webnovel-audio` tự nhận biết sau khi mở khoá tại chỗ để khởi tạo trình phát và tô sáng dòng.
+  - Khi chuyển chương liền mạch (`autonext`) gặp chương 0 Xu, hai script phối hợp mở khoá miễn phí rồi phát tiếp (chương VIP có phí vẫn dừng an toàn).
+
 ## Link cài
+
+### 1. Sửa trình phát audio (`webnovel-audio.user.js`)
 
 Mở trực tiếp: [https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-audio.user.js](https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-audio.user.js)
 
@@ -24,6 +36,16 @@ Hoặc sao chép link dưới đây:
 
 ```text
 https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-audio.user.js
+```
+
+### 2. Tự mở khoá chương 0 Xu (`webnovel-free-open.user.js`)
+
+Mở trực tiếp: [https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-free-open.user.js](https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-free-open.user.js)
+
+Hoặc sao chép link dưới đây:
+
+```text
+https://raw.githubusercontent.com/CozyCode890/webnovel-scripts/main/scripts/webnovel-free-open.user.js
 ```
 
 ## Cài trên điện thoại Android (Firefox + Violentmonkey)
@@ -95,7 +117,7 @@ Các dữ liệu dưới đây được lưu trong `localStorage` của trang `w
 |---|---|
 | `src/` | Mã nguồn lõi (`core.js`), thông tin phát hành (`meta.json`) và các module tính năng |
 | `docs/core.md` | Tài liệu API lõi `WN` dùng chung cho các module |
-| `settings/` | Định nghĩa các mục cài đặt dạng JSON (như `settings/webnovel-audio.json`) |
+| `settings/` | Định nghĩa các mục cài đặt dạng JSON (như `settings/webnovel-audio.json`, `settings/webnovel-free-open.json`) |
 | `scripts/` | Thư mục chứa file userscript đã build (file sinh ra) |
 | `index.json` | File danh mục script để app đọc (file sinh ra) |
 | `tools/build.py` | Script ghép `src/` thành `scripts/*.user.js` và tạo `index.json` |

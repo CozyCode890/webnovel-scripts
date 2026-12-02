@@ -26,7 +26,9 @@ sửa cả file này.
 - `WN.start()` chạy ngay các module `anyPage` ở mọi trang. Các module còn lại chỉ chạy ở trang chương (có
   `#chapter-c`): lõi chờ trang có `#audio1`, `loadAudio`, `buildTTSMap`,
   jQuery (tối đa 5 giây), rồi gọi `init` của từng module theo thứ tự, mỗi module trong `try/catch` riêng
-  (một module lỗi không làm hỏng module khác; lỗi ghi vào `WN.errors`).
+  (một module lỗi không làm hỏng module khác; lỗi ghi vào `WN.errors`). Nếu trang có `#click-to-show`
+  (kể cả khi chưa có `#chapter-c` hoặc trình phát chưa sẵn sàng), lõi gọi `watchLockedChapter()` để tự
+  khởi tạo/cập nhật khi chương được mở khoá tại chỗ.
 - Sau khi các module chạy xong, lõi bọc `window.loadAudio` và `window.buildTTSMap` (đang dùng) để phát sự kiện.
 - Gỡ lỗi: `window.__wnaudio` là `WN`; `WN.modules.<tên>` là giá trị `init` trả về; `WN.logs`, `WN.errors`.
 
@@ -136,3 +138,22 @@ Không chạy khi tab ẩn hoặc tắt màn hình.
   khi chạm/cuộn (`autoScrollPaused`). Vòng gọi lại chính nó qua tên toàn cục.
 - Khi mở trang mà "Auto play & next" đang bật, trang tự nạp và phát; nếu có nút `#chapterAutoLoad` (chương VIP
   chưa mở khoá) trang tự bấm bật nó. Script không bao giờ bấm nút này.
+
+## Giao thức hoà hợp (Harmony Protocol)
+
+Giao thức dùng chung giúp nhiều script/công cụ trên `webnovel.vn` phối hợp mà không xung đột:
+
+1. **Lớp 1 — Cô lập ngữ cảnh iframe & khoá chống chạy trùng**:
+   - `data-wn-unlock-iframe` (thuộc tính trên `<html>` / tên iframe): đánh dấu iframe ngầm dùng cho thao tác mở khoá để các script khác không tự chạy thừa bên trong iframe đó.
+   - `data-wn-unlock-lock`: khoá chống mở khoá trùng cùng lúc cho một chương giữa các thành phần khác nhau.
+2. **Lớp 2 — Báo trạng thái tác vụ nền (`wn.harmony.bg_busy`)**:
+   - `localStorage['wn.harmony.bg_busy']`, thuộc tính `data-wn-bg-busy` trên `document.documentElement` và sự kiện `wn:bg-busy-change` trên `document` thông báo khi có tác vụ nền đang bận, giúp script tự động mở khoá tạm nhường thay vì gửi request chồng chéo.
+3. **Lớp 3 — Tự động nhận biết mở khoá tại chỗ (`watchLockedChapter` trong `src/core.js`)**:
+   - Khi trang chương có `#click-to-show`, `watchLockedChapter()` đăng ký lắng nghe sự kiện `wn:chapter-unlocked` trên `document` và gắn `MutationObserver` nhẹ trên `document.body || document.documentElement`.
+   - Khi `#click-to-show` biến mất và `#chapter-c` có nội dung (hoặc nhận sự kiện `wn:chapter-unlocked`), `refreshAfterUnlock()` chạy với cờ chống tái nhập:
+     - Nếu lõi chưa cài (`!installed`): chờ tối đa 8 giây cho `#audio1`, `loadAudio`, `buildTTSMap`, `jQuery`; gọi `WN.fetchChapter(location.href)` nếu thiếu `data-token`, gán `data-token` và biến trang, rồi gọi `install()` và dọn observer/listener.
+     - Nếu lõi đã cài (`installed`): bỏ qua nếu `autonext` đã chuyển chương hoặc audio đã nạp đủ; nếu cần thì gọi `WN.fetchChapter(location.href)` cập nhật `data-token`/biến trang, đặt `window.loaded = false`, gọi `buildTTSMap()`, phát `WN.emit('chapterchange', WN.chapter())` và dọn observer/listener.
+4. **Lớp 4 — Cầu nối `autonext` (`window.__wnUnlock` / `window.__wnFreeOpen`)**:
+   - Script mở khoá miễn phí công bố API trên `window.__wnUnlock` và `window.__wnFreeOpen` (gồm `unlockFreeUrl(url, opts)` và tuỳ chọn `isAudioBridgeEnabled()`).
+   - Khi `autonext.js` gặp chương sau thiếu `token`/`hasContent` nhưng `ch.doc` có `#click-to-show` và cầu nối sẵn sàng, `autonext.js` gọi `window.__wnUnlock.unlockFreeUrl(url, { source: 'autonext', auto })`.
+   - Chỉ khi nhận được `{ status: 'unlocked' }` và tải lại `WN.fetchChapter(url)` có đủ `token` + `hasContent`, `autonext.js` mới chuyển chương liền mạch. Mọi trạng thái khác (`'paid'`, `'login'`, `'disabled'`, `'error'`) hoặc lỗi bất ngờ đều đi về nhánh dừng an toàn (không bao giờ tự mua chương VIP).

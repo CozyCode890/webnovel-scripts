@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Nghe Truyện: audio webnovel.vn
 // @namespace   io.github.cozycode890.nghetruyen
-// @version     0.2.1
+// @version     0.2.2
 // @description Sửa trình phát audio của webnovel.vn: chuyển chương liền mạch, tô sáng đúng dòng, tự cuộn, chạm dòng để nghe, menu tốc độ, nhớ vị trí, điều khiển trên màn hình khoá.
 // @homepageURL https://github.com/CozyCode890/webnovel-scripts
 // @supportURL  https://github.com/CozyCode890/webnovel-scripts/issues
@@ -18,7 +18,7 @@
 (function () {
   'use strict';
 
-  var WN_META = {"id": "webnovel-audio", "version": "0.2.1", "minApp": 1};
+  var WN_META = {"id": "webnovel-audio", "version": "0.2.2", "minApp": 1};
   var WN_SETTINGS = {"schema": 1, "id": "webnovel-audio", "items": [{"key": "autonext.enabled", "type": "bool", "default": true, "label": "Chuyển chương liền mạch", "help": "Hết chương thì phát tiếp chương sau ngay trên trang, không tải lại trang (cần bật \"Auto play & next\" trong bảng audio của trang). Nút Trước/Tiếp cũng chuyển như vậy. Chương chưa mở khoá thì dừng và báo, không tự mua."}, {"key": "highlight.enabled", "type": "bool", "default": true, "label": "Tô sáng đúng dòng đang đọc", "help": "Sửa lỗi tô sáng chạy trước giọng đọc một dòng."}, {"key": "recover.enabled", "type": "bool", "default": true, "label": "Tự nạp lại khi audio bị đứng", "help": "Audio đang phát mà không chạy tiếp thì nạp lại đúng chỗ đó, lấy token mới nếu cần."}, {"key": "recover.stallSeconds", "type": "int", "default": 10, "min": 5, "max": 60, "unit": "giây", "label": "Coi là bị đứng sau", "parent": "recover.enabled"}, {"key": "recover.rewind", "type": "bool", "default": true, "label": "Nghe lại từ đầu câu sau khi dừng", "help": "Bấm phát lại sau khi bị ngắt hoặc dừng lâu thì đọc lại từ đầu dòng đang đọc."}, {"key": "recover.rewindAfterSeconds", "type": "int", "default": 5, "min": 1, "max": 600, "unit": "giây", "label": "Dừng lâu hơn", "parent": "recover.rewind"}, {"key": "tapToListen.enabled", "type": "bool", "default": true, "label": "Chạm giữ dòng để nghe từ dòng đó", "help": "Chạm giữ ngắn vào một dòng thì audio nhảy tới đầu dòng đó."}, {"key": "tapToListen.holdMs", "type": "int", "default": 100, "min": 50, "max": 600, "unit": "ms", "label": "Thời gian chạm giữ", "parent": "tapToListen.enabled"}, {"key": "follow.enabled", "type": "bool", "default": true, "label": "Tự cuộn theo dòng đang đọc", "help": "Tự cuộn tay thì ngừng tự cuộn và hiện nút \"Về dòng đang đọc\"."}, {"key": "follow.position", "type": "int", "default": 33, "min": 10, "max": 60, "unit": "%", "label": "Vị trí dòng đang đọc (tính từ trên xuống)", "parent": "follow.enabled"}, {"key": "speed.enabled", "type": "bool", "default": true, "label": "Menu tốc độ kiểu YouTube", "help": "Số to, nút −/+, thanh kéo 0.5x–2.5x, nút chọn nhanh. Một tốc độ cho mọi truyện."}, {"key": "resume.enabled", "type": "bool", "default": true, "label": "Nhớ vị trí đang nghe", "help": "Mỗi truyện nhớ chương, giây và dòng đang nghe. Mở lại đúng chương thì cuộn tới dòng đó, bấm Phát là nghe tiếp."}, {"key": "mediasession.enabled", "type": "bool", "default": true, "label": "Điều khiển trên màn hình khoá (trong trình duyệt)", "help": "Hiện tên chương, tên truyện, Dòng x/y và ảnh bìa trên màn hình khoá và thông báo, có nút Phát/Dừng, Chương trước, Chương sau. Trong app Nghe Truyện thì app tự làm phần này."}, {"key": "hideAppBanner.enabled", "type": "bool", "default": true, "label": "Ẩn quảng cáo \"Tải ngay ứng dụng\"", "help": "Ẩn bảng quảng cáo app của trang nổi ở đáy màn hình trên điện thoại (che bảng nghe)."}]};
 
   /* ---------- src/core.js ---------- */
@@ -49,6 +49,10 @@
     var errors = [];
     var started = false;
     var installed = false;
+    var watchingLocked = false;
+    var refreshingUnlock = false;
+    var unlockObserver = null;
+    var onUnlockedListener = null;
     var lastLine = -2;
     var loadingSince = 0;
     var loadWait = null;
@@ -99,14 +103,156 @@
       window.__wnfix = window.__wnaudio = WN;
       WN.app = window.WNApp || null;
       runModules(true);
-      if (!document.getElementById('chapter-c')) return; // phần còn lại chỉ chạy ở trang chương
-      waitFor(function () {
-        return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
-      }, 5000, function (ok) {
-        if (ok) install();
-        else WN.log('core', 'trang không có trình phát audio, bỏ qua');
+      if (!document.getElementById('chapter-c')) {
+        // Trang chương đang khoá có thể chưa render #chapter-c; theo dõi để tự cài khi mở khoá tại chỗ.
+        if (document.getElementById('click-to-show')) watchLockedChapter();
+        return; // phần còn lại chỉ chạy ở trang chương
+      }
+      waitFor(hasPlayerReady, 5000, function (ok) {
+        if (ok) {
+          install();
+          if (document.getElementById('click-to-show')) watchLockedChapter();
+        } else {
+          WN.log('core', 'trang không có trình phát audio, bỏ qua');
+          if (document.getElementById('click-to-show')) watchLockedChapter();
+        }
       });
     };
+
+    function hasPlayerReady() {
+      return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
+    }
+
+    function hasChapterContent() {
+      var c = document.getElementById('chapter-c');
+      return !!(c && (c.children.length > 0 || (c.textContent && c.textContent.trim().length > 0)));
+    }
+
+    function applyFetchedUnlockData(ch) {
+      if (!ch || !ch.token) return false;
+      var a = WN.audio();
+      if (a) a.setAttribute('data-token', ch.token);
+      if (ch.vars) {
+        Object.keys(ch.vars).forEach(function (k) { window[k] = ch.vars[k]; });
+      }
+      return true;
+    }
+
+    function cleanupLockedWatcher() {
+      watchingLocked = false;
+      if (unlockObserver) {
+        try { unlockObserver.disconnect(); } catch (e) { /* bỏ qua */ }
+        unlockObserver = null;
+      }
+      if (onUnlockedListener) {
+        document.removeEventListener('wn:chapter-unlocked', onUnlockedListener);
+        onUnlockedListener = null;
+      }
+    }
+
+    function finishUnlockCaseB() {
+      var content = WN.content();
+      if (content) {
+        delete content.dataset.wnfixBuilt;
+        delete content.dataset.wnfixHow;
+        delete content.dataset.wnfixFor;
+      }
+      window.loaded = false;
+      window.timelineData = [];
+      window.ttsMap = [];
+      window.currentActiveIndex = -1;
+      if (typeof window.buildTTSMap === 'function') {
+        try { window.buildTTSMap(); } catch (e) { WN.error('core', e); }
+      }
+      WN.emit('chapterchange', WN.chapter());
+      if (installed && !document.getElementById('click-to-show')) cleanupLockedWatcher();
+      refreshingUnlock = false;
+    }
+
+    // Lớp 3 (Harmony Protocol): khi chương khoá được mở khoá tại chỗ (bởi người dùng, trang hoặc script khác),
+    // tự cài đặt audio/highlight hoặc nạp lại token và dựng lại map dòng.
+    function refreshAfterUnlock() {
+      if (refreshingUnlock) return;
+      if (document.getElementById('click-to-show')) return;
+
+      if (!installed) {
+        if (!document.getElementById('chapter-c')) return;
+        refreshingUnlock = true;
+        waitFor(hasPlayerReady, 8000, function (ok) {
+          if (!ok) {
+            refreshingUnlock = false;
+            WN.log('core', 'hết thời gian chờ trình phát sau mở khoá');
+            return;
+          }
+          var finishCaseA = function () {
+            install();
+            if (installed && !document.getElementById('click-to-show')) cleanupLockedWatcher();
+            refreshingUnlock = false;
+          };
+          if (WN.hasToken()) {
+            finishCaseA();
+            return;
+          }
+          WN.fetchChapter(location.href).then(function (ch) {
+            applyFetchedUnlockData(ch);
+            finishCaseA();
+          }, function (e) {
+            WN.warn('core', 'lấy token sau mở khoá lỗi', e);
+            finishCaseA();
+          });
+        });
+        return;
+      }
+
+      // Đã cài sẵn: tránh đụng vào phiên đang nghe nếu autonext đã chuyển chương hoặc audio đã nạp xong.
+      var an = WN.modules && WN.modules.autonext;
+      if (an && typeof an.state === 'function') {
+        try {
+          var st = an.state();
+          if (st && (st.busy || st.swaps > 0)) {
+            if (!document.getElementById('click-to-show')) cleanupLockedWatcher();
+            return;
+          }
+        } catch (e) { /* bỏ qua */ }
+      }
+      if (WN.hasToken() && WN.isLoaded() && WN.map().length) {
+        cleanupLockedWatcher();
+        return;
+      }
+
+      refreshingUnlock = true;
+      if (WN.hasToken()) {
+        finishUnlockCaseB();
+        return;
+      }
+      WN.fetchChapter(location.href).then(function (ch) {
+        applyFetchedUnlockData(ch);
+        finishUnlockCaseB();
+      }, function (e) {
+        WN.warn('core', 'lấy token sau mở khoá lỗi', e);
+        finishUnlockCaseB();
+      });
+    }
+
+    function watchLockedChapter() {
+      if (watchingLocked) return;
+      if (installed && !document.getElementById('click-to-show')) return;
+      watchingLocked = true;
+
+      onUnlockedListener = function () {
+        refreshAfterUnlock();
+      };
+      document.addEventListener('wn:chapter-unlocked', onUnlockedListener);
+
+      var root = document.body || document.documentElement;
+      if (typeof MutationObserver === 'function' && root) {
+        unlockObserver = new MutationObserver(function () {
+          if (document.getElementById('click-to-show')) return;
+          if (hasChapterContent()) refreshAfterUnlock();
+        });
+        unlockObserver.observe(root, { childList: true, subtree: true });
+      }
+    }
 
     function install() {
       if (installed) return;
@@ -1102,6 +1248,55 @@
       });
     }
 
+    function handleLockedChapter(url, opts) {
+      if (opts.auto) {
+        WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
+        return;
+      }
+      if (!reloadAllowed()) {
+        WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Không mở trang chương vì "Auto play & next" đang bật sẽ làm trang tự mua. Muốn mở khoá thì tắt công tắc đó rồi bấm lại.', 'error');
+        return;
+      }
+      location.href = url; // "Auto play & next" tắt: trang chương hiện cách mở khoá, không tự mua
+    }
+
+    function canTryUnlockBridge(ch) {
+      var bridge = window.__wnUnlock;
+      return !!(
+        ch &&
+        ch.doc &&
+        ch.doc.getElementById('click-to-show') &&
+        bridge &&
+        typeof bridge.unlockFreeUrl === 'function' &&
+        (!bridge.isAudioBridgeEnabled || bridge.isAudioBridgeEnabled())
+      );
+    }
+
+    // Lớp 4 (Harmony Protocol): nếu chương sau là chương khoá 0 Xu và có cầu nối __wnUnlock,
+    // thử mở khoá miễn phí rồi tải lại; bất kỳ trạng thái nào khác đều quay về nhánh an toàn.
+    function resolvePlayableChapter(ch, url, opts) {
+      if (ch && ch.token && ch.hasContent) return Promise.resolve(ch);
+      if (!canTryUnlockBridge(ch)) return Promise.resolve(null);
+      var unlockPromise;
+      try {
+        unlockPromise = Promise.resolve(window.__wnUnlock.unlockFreeUrl(url, { source: 'autonext', auto: !!opts.auto }));
+      } catch (e) {
+        WN.warn('autonext', 'cầu nối mở khoá lỗi', e);
+        return Promise.resolve(null);
+      }
+      return unlockPromise.then(function (res) {
+        if (!res || res.status !== 'unlocked') return null;
+        return WN.fetchChapter(url).then(function (ch2) {
+          return ch2 && ch2.token && ch2.hasContent ? ch2 : null;
+        }, function () {
+          return null;
+        });
+      }).then(null, function (err) {
+        WN.warn('autonext', 'cầu nối mở khoá lỗi', err);
+        return null;
+      });
+    }
+
     function goTo(url, opts) {
       if (busy) return;
       busy = true;
@@ -1112,16 +1307,10 @@
       p.then(function (ch) {
         return ch && ch.token ? ch : WN.fetchChapter(url);
       }).then(function (ch) {
-        if (!ch.token || !ch.hasContent) {
-          if (opts.auto) {
-            WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
-            return;
-          }
-          if (!reloadAllowed()) {
-            WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Không mở trang chương vì "Auto play & next" đang bật sẽ làm trang tự mua. Muốn mở khoá thì tắt công tắc đó rồi bấm lại.', 'error');
-            return;
-          }
-          location.href = url; // "Auto play & next" tắt: trang chương hiện cách mở khoá, không tự mua
+        return resolvePlayableChapter(ch, url, opts);
+      }).then(function (ch) {
+        if (!ch) {
+          handleLockedChapter(url, opts);
           return;
         }
         return waitLoadIdle().then(function () {

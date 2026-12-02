@@ -91,6 +91,55 @@ WN.define('autonext', function (WN) {
     });
   }
 
+  function handleLockedChapter(url, opts) {
+    if (opts.auto) {
+      WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
+      return;
+    }
+    if (!reloadAllowed()) {
+      WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Không mở trang chương vì "Auto play & next" đang bật sẽ làm trang tự mua. Muốn mở khoá thì tắt công tắc đó rồi bấm lại.', 'error');
+      return;
+    }
+    location.href = url; // "Auto play & next" tắt: trang chương hiện cách mở khoá, không tự mua
+  }
+
+  function canTryUnlockBridge(ch) {
+    var bridge = window.__wnUnlock;
+    return !!(
+      ch &&
+      ch.doc &&
+      ch.doc.getElementById('click-to-show') &&
+      bridge &&
+      typeof bridge.unlockFreeUrl === 'function' &&
+      (!bridge.isAudioBridgeEnabled || bridge.isAudioBridgeEnabled())
+    );
+  }
+
+  // Lớp 4 (Harmony Protocol): nếu chương sau là chương khoá 0 Xu và có cầu nối __wnUnlock,
+  // thử mở khoá miễn phí rồi tải lại; bất kỳ trạng thái nào khác đều quay về nhánh an toàn.
+  function resolvePlayableChapter(ch, url, opts) {
+    if (ch && ch.token && ch.hasContent) return Promise.resolve(ch);
+    if (!canTryUnlockBridge(ch)) return Promise.resolve(null);
+    var unlockPromise;
+    try {
+      unlockPromise = Promise.resolve(window.__wnUnlock.unlockFreeUrl(url, { source: 'autonext', auto: !!opts.auto }));
+    } catch (e) {
+      WN.warn('autonext', 'cầu nối mở khoá lỗi', e);
+      return Promise.resolve(null);
+    }
+    return unlockPromise.then(function (res) {
+      if (!res || res.status !== 'unlocked') return null;
+      return WN.fetchChapter(url).then(function (ch2) {
+        return ch2 && ch2.token && ch2.hasContent ? ch2 : null;
+      }, function () {
+        return null;
+      });
+    }).then(null, function (err) {
+      WN.warn('autonext', 'cầu nối mở khoá lỗi', err);
+      return null;
+    });
+  }
+
   function goTo(url, opts) {
     if (busy) return;
     busy = true;
@@ -101,16 +150,10 @@ WN.define('autonext', function (WN) {
     p.then(function (ch) {
       return ch && ch.token ? ch : WN.fetchChapter(url);
     }).then(function (ch) {
-      if (!ch.token || !ch.hasContent) {
-        if (opts.auto) {
-          WN.notify('Chương sau chưa nghe được (có thể là chương VIP chưa mở khoá). Đã dừng, không tự mua.', 'error');
-          return;
-        }
-        if (!reloadAllowed()) {
-          WN.notify('Chương đó chưa nghe được (có thể là chương VIP chưa mở khoá). Không mở trang chương vì "Auto play & next" đang bật sẽ làm trang tự mua. Muốn mở khoá thì tắt công tắc đó rồi bấm lại.', 'error');
-          return;
-        }
-        location.href = url; // "Auto play & next" tắt: trang chương hiện cách mở khoá, không tự mua
+      return resolvePlayableChapter(ch, url, opts);
+    }).then(function (ch) {
+      if (!ch) {
+        handleLockedChapter(url, opts);
         return;
       }
       return waitLoadIdle().then(function () {

@@ -25,6 +25,10 @@ var WN = (function () {
   var errors = [];
   var started = false;
   var installed = false;
+  var watchingLocked = false;
+  var refreshingUnlock = false;
+  var unlockObserver = null;
+  var onUnlockedListener = null;
   var lastLine = -2;
   var loadingSince = 0;
   var loadWait = null;
@@ -75,14 +79,156 @@ var WN = (function () {
     window.__wnfix = window.__wnaudio = WN;
     WN.app = window.WNApp || null;
     runModules(true);
-    if (!document.getElementById('chapter-c')) return; // phần còn lại chỉ chạy ở trang chương
-    waitFor(function () {
-      return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
-    }, 5000, function (ok) {
-      if (ok) install();
-      else WN.log('core', 'trang không có trình phát audio, bỏ qua');
+    if (!document.getElementById('chapter-c')) {
+      // Trang chương đang khoá có thể chưa render #chapter-c; theo dõi để tự cài khi mở khoá tại chỗ.
+      if (document.getElementById('click-to-show')) watchLockedChapter();
+      return; // phần còn lại chỉ chạy ở trang chương
+    }
+    waitFor(hasPlayerReady, 5000, function (ok) {
+      if (ok) {
+        install();
+        if (document.getElementById('click-to-show')) watchLockedChapter();
+      } else {
+        WN.log('core', 'trang không có trình phát audio, bỏ qua');
+        if (document.getElementById('click-to-show')) watchLockedChapter();
+      }
     });
   };
+
+  function hasPlayerReady() {
+    return WN.audio() && typeof window.loadAudio === 'function' && typeof window.buildTTSMap === 'function' && window.jQuery;
+  }
+
+  function hasChapterContent() {
+    var c = document.getElementById('chapter-c');
+    return !!(c && (c.children.length > 0 || (c.textContent && c.textContent.trim().length > 0)));
+  }
+
+  function applyFetchedUnlockData(ch) {
+    if (!ch || !ch.token) return false;
+    var a = WN.audio();
+    if (a) a.setAttribute('data-token', ch.token);
+    if (ch.vars) {
+      Object.keys(ch.vars).forEach(function (k) { window[k] = ch.vars[k]; });
+    }
+    return true;
+  }
+
+  function cleanupLockedWatcher() {
+    watchingLocked = false;
+    if (unlockObserver) {
+      try { unlockObserver.disconnect(); } catch (e) { /* bỏ qua */ }
+      unlockObserver = null;
+    }
+    if (onUnlockedListener) {
+      document.removeEventListener('wn:chapter-unlocked', onUnlockedListener);
+      onUnlockedListener = null;
+    }
+  }
+
+  function finishUnlockCaseB() {
+    var content = WN.content();
+    if (content) {
+      delete content.dataset.wnfixBuilt;
+      delete content.dataset.wnfixHow;
+      delete content.dataset.wnfixFor;
+    }
+    window.loaded = false;
+    window.timelineData = [];
+    window.ttsMap = [];
+    window.currentActiveIndex = -1;
+    if (typeof window.buildTTSMap === 'function') {
+      try { window.buildTTSMap(); } catch (e) { WN.error('core', e); }
+    }
+    WN.emit('chapterchange', WN.chapter());
+    if (installed && !document.getElementById('click-to-show')) cleanupLockedWatcher();
+    refreshingUnlock = false;
+  }
+
+  // Lớp 3 (Harmony Protocol): khi chương khoá được mở khoá tại chỗ (bởi người dùng, trang hoặc script khác),
+  // tự cài đặt audio/highlight hoặc nạp lại token và dựng lại map dòng.
+  function refreshAfterUnlock() {
+    if (refreshingUnlock) return;
+    if (document.getElementById('click-to-show')) return;
+
+    if (!installed) {
+      if (!document.getElementById('chapter-c')) return;
+      refreshingUnlock = true;
+      waitFor(hasPlayerReady, 8000, function (ok) {
+        if (!ok) {
+          refreshingUnlock = false;
+          WN.log('core', 'hết thời gian chờ trình phát sau mở khoá');
+          return;
+        }
+        var finishCaseA = function () {
+          install();
+          if (installed && !document.getElementById('click-to-show')) cleanupLockedWatcher();
+          refreshingUnlock = false;
+        };
+        if (WN.hasToken()) {
+          finishCaseA();
+          return;
+        }
+        WN.fetchChapter(location.href).then(function (ch) {
+          applyFetchedUnlockData(ch);
+          finishCaseA();
+        }, function (e) {
+          WN.warn('core', 'lấy token sau mở khoá lỗi', e);
+          finishCaseA();
+        });
+      });
+      return;
+    }
+
+    // Đã cài sẵn: tránh đụng vào phiên đang nghe nếu autonext đã chuyển chương hoặc audio đã nạp xong.
+    var an = WN.modules && WN.modules.autonext;
+    if (an && typeof an.state === 'function') {
+      try {
+        var st = an.state();
+        if (st && (st.busy || st.swaps > 0)) {
+          if (!document.getElementById('click-to-show')) cleanupLockedWatcher();
+          return;
+        }
+      } catch (e) { /* bỏ qua */ }
+    }
+    if (WN.hasToken() && WN.isLoaded() && WN.map().length) {
+      cleanupLockedWatcher();
+      return;
+    }
+
+    refreshingUnlock = true;
+    if (WN.hasToken()) {
+      finishUnlockCaseB();
+      return;
+    }
+    WN.fetchChapter(location.href).then(function (ch) {
+      applyFetchedUnlockData(ch);
+      finishUnlockCaseB();
+    }, function (e) {
+      WN.warn('core', 'lấy token sau mở khoá lỗi', e);
+      finishUnlockCaseB();
+    });
+  }
+
+  function watchLockedChapter() {
+    if (watchingLocked) return;
+    if (installed && !document.getElementById('click-to-show')) return;
+    watchingLocked = true;
+
+    onUnlockedListener = function () {
+      refreshAfterUnlock();
+    };
+    document.addEventListener('wn:chapter-unlocked', onUnlockedListener);
+
+    var root = document.body || document.documentElement;
+    if (typeof MutationObserver === 'function' && root) {
+      unlockObserver = new MutationObserver(function () {
+        if (document.getElementById('click-to-show')) return;
+        if (hasChapterContent()) refreshAfterUnlock();
+      });
+      unlockObserver.observe(root, { childList: true, subtree: true });
+    }
+  }
 
   function install() {
     if (installed) return;
